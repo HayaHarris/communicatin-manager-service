@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\CommunicationManageService.API.props" />
+</Project>

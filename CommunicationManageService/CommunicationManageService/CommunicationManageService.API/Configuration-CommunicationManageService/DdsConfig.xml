@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<DDSDataInitParams xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <DomainId>0</DomainId>
+  <LibraryName>QOSLibrary</LibraryName>
+  <BaseProfile>EzerDefaultProfile</BaseProfile>
+  <PublisherPartitions>
+    <string>*</string>
+  </PublisherPartitions>
+  <SubscriberPartitions>
+    <string>*</string>
+  </SubscriberPartitions>
+  <QosUrl>DDS/USER_QOS_PROFILES.xml</QosUrl>
+	<IgnoreReceiveFromSameDomainParticipant>true</IgnoreReceiveFromSameDomainParticipant>
+</DDSDataInitParams>

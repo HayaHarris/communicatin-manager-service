@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <RootNamespace>Elta.Software.Rob.Backend.CommunicationManageService.API</RootNamespace>
+    <Nullable>annotations</Nullable>
+    <Platforms>x64</Platforms>
+	<UserSecretsId>976A2604-D53E-402F-A239-A80AE195DFC1</UserSecretsId>
+	<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+	<DockerfileContext>..\..</DockerfileContext>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+  	<OutputPath>../BIN</OutputPath>
+  </PropertyGroup>
+
+	<!--<ItemGroup>
+  	<None Remove="Configuration-CommunicationManageService\MainConfiguration.xml" />
+  	<None Remove="Configuration-CommunicationManageService\MongoDBConfiguration.json" />
+  	<None Remove="Configuration-CommunicationManageService\RabbitMQConfiguration.json" />
+  	<None Remove="Configuration-CommunicationManageService\log4net.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+  	<Content Include="Configuration-CommunicationManageService\log4net.config">
+  		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  	</Content>
+  	<Content Include="Configuration-CommunicationManageService\MainConfiguration.xml">
+  		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  	</Content>
+  	<Content Include="Configuration-CommunicationManageService\MongoDBConfiguration.json">
+  		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  	</Content>
+  	<Content Include="Configuration-CommunicationManageService\RabbitMQConfiguration.json">
+  		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  	</Content>
+  </ItemGroup>-->
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="5.0.1" />
+    <PackageReference Include="DDS.NetCoreCommGateway" Version="1.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.HealthChecks" Version="2.2.0" />
+    <PackageReference Include="MongoDBGateway" Version="4.1.0" />
+    <PackageReference Include="Serilog" Version="3.1.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="6.1.0" />
+    <PackageReference Include="Serilog.Sinks.Elasticsearch" Version="8.4.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.3" />
+	<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <ProjectReference Include="..\CommunicationManageService.Component\CommunicationManageService.Component.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Configuration-CommunicationManageService\RabbitMQConfiguration.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Configuration-Robotics_Infrastructure_Project1\RabbitMQConfiguration.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
