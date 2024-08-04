@@ -23,7 +23,7 @@
         "QueueToExchangeBindings": [
           {
             "ExchangeName": "rob.ex.topic",
-            "BindingKey": "rob.<category>.#"
+            "BindingKey": "rob.communication.*"
           }
         ],
         "AutoAckMessageToServer": "true",
@@ -43,6 +43,11 @@
         "ClassName": "Elta.Software.Rob.Backend.CommunicationManageService.Component.RabbitMQ.Handlers.GeneralMsgHandler",
         "QueueNames": [ "CommunicationManageService.Queue" ],
         "Types": [ "General" ]
+      },
+      {
+        "ClassName": "Elta.Software.Rob.Backend.CommunicationManageService.Component.RabbitMQ.Handlers.MeshCommunicationMsgHandler",
+        "QueueNames": [ "CommunicationManageService.Queue" ],
+        "Types": [ "MsgMeshCommunication" ]
       }
     ]
   }

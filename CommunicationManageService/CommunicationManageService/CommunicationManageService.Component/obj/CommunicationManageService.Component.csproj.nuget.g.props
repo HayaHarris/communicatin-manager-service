@@ -13,9 +13,9 @@
     <SourceRoot Include="C:\Users\a313519365\.nuget\packages\" />
   </ItemGroup>
   <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <Content Include="$(NuGetPackageRoot)c4iicd\5.1.2\contentFiles\any\net6.0\C4IICD.ico" Condition="Exists('$(NuGetPackageRoot)c4iicd\5.1.2\contentFiles\any\net6.0\C4IICD.ico')">
+    <Content Include="$(NuGetPackageRoot)c4iicd\5.5.1\contentFiles\any\net6.0\C4IICD.ico" Condition="Exists('$(NuGetPackageRoot)c4iicd\5.5.1\contentFiles\any\net6.0\C4IICD.ico')">
       <NuGetPackageId>C4iIcd</NuGetPackageId>
-      <NuGetPackageVersion>5.1.2</NuGetPackageVersion>
+      <NuGetPackageVersion>5.5.1</NuGetPackageVersion>
       <NuGetItemType>Content</NuGetItemType>
       <Pack>false</Pack>
       <Private>False</Private>

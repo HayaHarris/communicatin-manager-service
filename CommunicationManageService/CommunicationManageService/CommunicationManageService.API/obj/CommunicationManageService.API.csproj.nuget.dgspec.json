@@ -53,6 +53,14 @@
               "target": "Package",
               "version": "[5.0.1, )"
             },
+            "AutoMapper": {
+              "target": "Package",
+              "version": "[12.0.1, )"
+            },
+            "AutoMapper.Extensions.Microsoft.DependencyInjection": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            },
             "DDS.NetCoreCommGateway": {
               "target": "Package",
               "version": "[1.0.2, )"
@@ -150,9 +158,13 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "dependencies": {
+            "AutoMapper": {
+              "target": "Package",
+              "version": "[12.0.1, )"
+            },
             "C4iIcd": {
               "target": "Package",
-              "version": "[5.1.2, )"
+              "version": "[5.5.1, )"
             },
             "DDS.NetCoreCommGateway": {
               "target": "Package",

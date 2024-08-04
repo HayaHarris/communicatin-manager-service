@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "Mt+/vt5lAJm9Fe6K18LkUUAVpX2xOp0HSuPuLJdEXNqDl4qBI8QykTasSF1WKoMiJXs+xeU3ckY7kOXzA4Tihg==",
+  "dgSpecHash": "uTFqz1/kl+RsoTL5nnZBAqeFuaOm+C5hJEDVKpg3Jctwwu4Iyx2tpQR1TG0PaVT93JbnO9q/88C35mDwrv0bZQ==",
   "success": true,
   "projectFilePath": "D:\\Projects\\git\\communicationmanagerservice\\CommunicationManageService\\CommunicationManageService\\CommunicationManageService.UnitTests\\CommunicationManageService.UnitTests.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\a313519365\\.nuget\\packages\\c4iicd\\5.1.2\\c4iicd.5.1.2.nupkg.sha512",
+    "C:\\Users\\a313519365\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
+    "C:\\Users\\a313519365\\.nuget\\packages\\c4iicd\\5.5.1\\c4iicd.5.5.1.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\coverlet.collector\\3.0.3\\coverlet.collector.3.0.3.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\dds.netcorecommgateway\\1.0.2\\dds.netcorecommgateway.1.0.2.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\dnsclient\\1.4.0\\dnsclient.1.4.0.nupkg.sha512",
@@ -12,7 +13,7 @@
     "C:\\Users\\a313519365\\.nuget\\packages\\log4net\\2.0.14\\log4net.2.0.14.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.bcl.hashcode\\1.1.0\\microsoft.bcl.hashcode.1.1.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.codecoverage\\16.9.1\\microsoft.codecoverage.16.9.1.nupkg.sha512",
-    "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.csharp\\4.6.0\\microsoft.csharp.4.6.0.nupkg.sha512",
+    "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.dotnet.internalabstractions\\1.0.0\\microsoft.dotnet.internalabstractions.1.0.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.extensions.configuration\\2.0.0\\microsoft.extensions.configuration.2.0.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\3.1.8\\microsoft.extensions.configuration.abstractions.3.1.8.nupkg.sha512",

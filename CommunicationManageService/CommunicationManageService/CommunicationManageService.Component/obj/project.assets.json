@@ -2,7 +2,23 @@
   "version": 3,
   "targets": {
     "net7.0": {
-      "C4iIcd/5.1.2": {
+      "AutoMapper/12.0.1": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.CSharp": "4.7.0"
+        },
+        "compile": {
+          "lib/netstandard2.1/AutoMapper.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.1/AutoMapper.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "C4iIcd/5.5.1": {
         "type": "package",
         "dependencies": {
           "MilpNG.Reports.Net.Utils": "1.0.2-Alpha2",
@@ -93,7 +109,7 @@
           }
         }
       },
-      "Microsoft.CSharp/4.6.0": {
+      "Microsoft.CSharp/4.7.0": {
         "type": "package",
         "compile": {
           "ref/netcoreapp2.0/_._": {}
@@ -1257,13 +1273,28 @@
     }
   },
   "libraries": {
-    "C4iIcd/5.1.2": {
-      "sha512": "cTEZecUWIgIR7p1LoQmZEsr9WCvXp3wMlrriatvAx7exwvnxz2so5N4M8HSv/gbDt3EUBNdKHch2LKgIeZ7zeg==",
+    "AutoMapper/12.0.1": {
+      "sha512": "hvV62vl6Hp/WfQ24yzo3Co9+OPl8wH8hApwVtgWpiAynVJkUcs7xvehnSftawL8Pe8FrPffBRM3hwzLQqWDNjA==",
       "type": "package",
-      "path": "c4iicd/5.1.2",
+      "path": "automapper/12.0.1",
       "files": [
         ".nupkg.metadata",
-        "c4iicd.5.1.2.nupkg.sha512",
+        ".signature.p7s",
+        "README.md",
+        "automapper.12.0.1.nupkg.sha512",
+        "automapper.nuspec",
+        "icon.png",
+        "lib/netstandard2.1/AutoMapper.dll",
+        "lib/netstandard2.1/AutoMapper.xml"
+      ]
+    },
+    "C4iIcd/5.5.1": {
+      "sha512": "FFODt34WBWumMPpf8pIXsWIQY3gWZCBkbLgGkddA04tFmccN3QMIGmfTrddkbuwLCVKpqmZauOCuK2m7jBlFYQ==",
+      "type": "package",
+      "path": "c4iicd/5.5.1",
+      "files": [
+        ".nupkg.metadata",
+        "c4iicd.5.5.1.nupkg.sha512",
         "c4iicd.nuspec",
         "content/C4IICD.ico",
         "contentFiles/any/net48/C4IICD.ico",
@@ -1384,10 +1415,10 @@
         "version.txt"
       ]
     },
-    "Microsoft.CSharp/4.6.0": {
-      "sha512": "kxn3M2rnAGy5N5DgcIwcE8QTePWU/XiYcQVzn9HqTls2NKluVzVSmVWRjK7OUPWbljCXuZxHyhEz9kPRIQeXow==",
+    "Microsoft.CSharp/4.7.0": {
+      "sha512": "pTj+D3uJWyN3My70i2Hqo+OXixq3Os2D1nJ2x92FFo6sk8fYS1m1WLNTs0Dc1uPaViH0YvEEwvzddQ7y4rhXmA==",
       "type": "package",
-      "path": "microsoft.csharp/4.6.0",
+      "path": "microsoft.csharp/4.7.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1410,7 +1441,7 @@
         "lib/xamarinmac20/_._",
         "lib/xamarintvos10/_._",
         "lib/xamarinwatchos10/_._",
-        "microsoft.csharp.4.6.0.nupkg.sha512",
+        "microsoft.csharp.4.7.0.nupkg.sha512",
         "microsoft.csharp.nuspec",
         "ref/MonoAndroid10/_._",
         "ref/MonoTouch10/_._",
@@ -3745,7 +3776,8 @@
   },
   "projectFileDependencyGroups": {
     "net7.0": [
-      "C4iIcd >= 5.1.2",
+      "AutoMapper >= 12.0.1",
+      "C4iIcd >= 5.5.1",
       "DDS.NetCoreCommGateway >= 1.0.2",
       "MilpNG.Reports.Net.Utils >= 1.0.3-Alpha",
       "MongoDBGateway >= 4.1.0",
@@ -3798,9 +3830,13 @@
       "net7.0": {
         "targetAlias": "net7.0",
         "dependencies": {
+          "AutoMapper": {
+            "target": "Package",
+            "version": "[12.0.1, )"
+          },
           "C4iIcd": {
             "target": "Package",
-            "version": "[5.1.2, )"
+            "version": "[5.5.1, )"
           },
           "DDS.NetCoreCommGateway": {
             "target": "Package",
