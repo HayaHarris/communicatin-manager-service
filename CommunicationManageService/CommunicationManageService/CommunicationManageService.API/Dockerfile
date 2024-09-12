@@ -1,29 +1,27 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM eltvxartifactory01:8081/docker-local/mcr.microsoft.com/dotnet/aspnet:5.0-buster-slim AS base
+FROM mirror.artifactory.elta.iai/docker/mcr.microsoft.com/dotnet/aspnet:6.0.26-bookworm-slim-amd64 AS base
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-ENV CONFITOUR_URL http://128.108.80.99:2100
 ENV CONFITOUR_ALERTS_PATHNAME "/api/runtime/RoboticC4IConfiguration/config-entries/<complete>"
 
-ENV RABBIT_HOST "localhost"
-ENV RABBIT_PORT "5672"
-ENV RABBIT_USER "guest"
-ENV RABBIT_PASS "guest"
-
-FROM eltvxartifactory01:8081/docker-local/mcr.microsoft.com/dotnet/sdk:5.0-buster-slim AS build
+FROM mirror.artifactory.elta.iai/docker/dotnet/sdk:6.0.413-alpine3.18-amd64 AS build
 WORKDIR /src
+RUN wget --no-check-certificate https://files.devops.elta.iai/scripts/add_elta_cert.sh
+RUN chmod +x add_elta_cert.sh
+RUN ./add_elta_cert.sh
 COPY ["CommunicationManageService/CommunicationManageService.API/CommunicationManageService.API.csproj", "CommunicationManageService/CommunicationManageService.API/"]
+RUN wget http://rob10013912.elta.iai:18080/nuget.secret && tar -xf nuget.secret && base64 -d nuget.code > CommunicationManageService/CommunicationManageService.API/nuget.config
 COPY ["CommunicationManageService/CommunicationManageService.Component/CommunicationManageService.Component.csproj", "CommunicationManageService/CommunicationManageService.Component/"]
-RUN dotnet restore "CommunicationManageService/CommunicationManageService.API/CommunicationManageService.API.csproj"
+RUN dotnet restore --configfile CommunicationManageService/CommunicationManageService.API/nuget.config "CommunicationManageService/CommunicationManageService.API/CommunicationManageService.API.csproj"
 COPY . .
 WORKDIR "/src/CommunicationManageService/CommunicationManageService.API"
-RUN dotnet build "CommunicationManageService.API.csproj" -c Release -o /app/build
+RUN dotnet build --configfile ./nuget.config "CommunicationManageService.API.csproj" -c Release -o /app/build
 
 FROM build AS publish
-RUN dotnet publish "CommunicationManageService.API.csproj" -c Release -o /app/publish
+RUN dotnet publish --configfile ./nuget.config "CommunicationManageService.API.csproj" -c Release -o /app/publish
 
 FROM base AS final
 WORKDIR /app

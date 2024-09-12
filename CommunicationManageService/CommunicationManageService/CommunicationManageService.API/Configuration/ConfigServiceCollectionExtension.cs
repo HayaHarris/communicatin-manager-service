@@ -1,4 +1,7 @@
 ﻿using Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,11 +37,24 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
             });
 
             DdsInitializer.PreInit(services);
+
+
+            var isRabbitSupport = _config.GetValue<bool>(GeneralConsts.IsRabbitSupport, true);
             RabbitMqInitializer.RegisterHandlersAndPublishers(services);
-            //TODO: set rabit connection
+
+            if (isRabbitSupport)
+            {
+               
+                services.AddSingleton<IInitializer, RabbitMqInitializer>();
+            }
+            
             services.AddSingleton<MainInitializer, MainInitializer>();
-          //  services.AddSingleton<IInitializer, RabbitMqInitializer>();
-        //    services.AddSingleton<IInitializer, DdsInitializer>();
+            services.AddSingleton<ICommunicationManager, CommunicationManager>();
+            services.AddSingleton<IMeshHandler, MeshHandler>();
+
+            services.AddSingleton<ICommunicationHandler, MeshHandler>();
+
+               services.AddSingleton<IConfitourDataUtil, ConfitourDataUtil>();
 
 
             return services;

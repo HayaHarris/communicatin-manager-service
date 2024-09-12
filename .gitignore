@@ -1,0 +1,26 @@
+﻿/.vs
+BIN/
+obj/
+.vs/
+*node_modules
+################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.Component/obj
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.UnitTests/bin/Debug/net7.0
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.UnitTests/obj/Debug/net7.0
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.UnitTests/obj
+/CommunicationManageService/.vs/CommunicationManageService/FileContentIndex
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.API/obj
+/CommunicationManageService/.vs/CommunicationManageService/v17
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.Component/bin/Debug/net7.0
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.API/obj/x64/Debug/net7.0/CommunicationManageService.API.csproj.CoreCompileInputs.cache
+/CommunicationManageService/CommunicationManageService/BIN/net7.0/DDS/USER_QOS_PROFILES.xml
+/CommunicationManageService/CommunicationManageService/BIN/net7.0/appsettings.Development.json
+/CommunicationManageService/CommunicationManageService/BIN/net7.0/CommunicationManageService.API.dll
+/CommunicationManageService/CommunicationManageService/BIN/net7.0/CommunicationManageService.API.pdb
+/CommunicationManageService/CommunicationManageService/BIN/net7.0/CommunicationManageService.Component.dll
+/CommunicationManageService/CommunicationManageService/BIN/net7.0/CommunicationManageService.Component.pdb
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.API/obj/x64/Debug/net7.0/CommunicationManageService.API.dll
+/CommunicationManageService/CommunicationManageService/CommunicationManageService.API/obj/x64/Debug/net7.0/CommunicationManageService.API.pdb
