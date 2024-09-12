@@ -1,0 +1,5 @@
+/.vs
+BIN/
+obj/
+.vs/
+*node_modules
