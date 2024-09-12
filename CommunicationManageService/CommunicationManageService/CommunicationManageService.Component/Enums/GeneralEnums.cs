@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums
 {
-    public enum UnitTypes
+    public enum EntityTypes
     {
         Home = 0,
         Vehicle = 1,
@@ -18,8 +18,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums
     {
         Mesh = 0,
         GDT = 1,
-        Selolar=2,
-
-
+        Selolar=2
     }
 }

@@ -51,7 +51,7 @@
             },
             "C4iIcd": {
               "target": "Package",
-              "version": "[5.5.1, )"
+              "version": "[5.6.0, )"
             },
             "DDS.NetCoreCommGateway": {
               "target": "Package",

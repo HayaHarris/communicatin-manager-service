@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "uTFqz1/kl+RsoTL5nnZBAqeFuaOm+C5hJEDVKpg3Jctwwu4Iyx2tpQR1TG0PaVT93JbnO9q/88C35mDwrv0bZQ==",
+  "dgSpecHash": "Q+qwmI26F6H0yxuxRm9RaXv+WZWhCcnetGE/C71+v/4lNp7pzWlQVu7XU76fffpO0MWAWUeFw+e0AGJJW91w4A==",
   "success": true,
   "projectFilePath": "D:\\Projects\\git\\communicationmanagerservice\\CommunicationManageService\\CommunicationManageService\\CommunicationManageService.UnitTests\\CommunicationManageService.UnitTests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\a313519365\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
-    "C:\\Users\\a313519365\\.nuget\\packages\\c4iicd\\5.5.1\\c4iicd.5.5.1.nupkg.sha512",
+    "C:\\Users\\a313519365\\.nuget\\packages\\c4iicd\\5.6.0\\c4iicd.5.6.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\coverlet.collector\\3.0.3\\coverlet.collector.3.0.3.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\dds.netcorecommgateway\\1.0.2\\dds.netcorecommgateway.1.0.2.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\dnsclient\\1.4.0\\dnsclient.1.4.0.nupkg.sha512",

@@ -74,15 +74,15 @@
           }
         }
       },
-      "C4iIcd/5.5.0": {
+      "C4iIcd/5.6.0": {
         "dependencies": {
           "MilpNG.Reports.Net.Utils": "1.0.3-Alpha",
           "System.Text.Json": "7.0.3"
         },
         "runtime": {
           "lib/net6.0/C4iIcd.dll": {
-            "assemblyVersion": "5.5.0.0",
-            "fileVersion": "5.5.0.0"
+            "assemblyVersion": "5.6.0.0",
+            "fileVersion": "5.6.0.0"
           }
         }
       },
@@ -1004,7 +1004,7 @@
       "CommunicationManageService.Component/1.0.0": {
         "dependencies": {
           "AutoMapper": "12.0.1",
-          "C4iIcd": "5.5.0",
+          "C4iIcd": "5.6.0",
           "DDS.NetCoreCommGateway": "1.0.2",
           "MilpNG.Reports.Net.Utils": "1.0.3-Alpha",
           "MongoDBGateway": "4.1.0",
@@ -1052,12 +1052,12 @@
       "path": "automapper.extensions.microsoft.dependencyinjection/11.0.0",
       "hashPath": "automapper.extensions.microsoft.dependencyinjection.11.0.0.nupkg.sha512"
     },
-    "C4iIcd/5.5.0": {
+    "C4iIcd/5.6.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-YXQE3ppssczYq60ElS+XWCkdOhkQSkRdSqwT7Nm61TcYdaSwxtYh1QFba07Rb+wgSU4E6994NhaoLnzh5h0h8g==",
-      "path": "c4iicd/5.5.0",
-      "hashPath": "c4iicd.5.5.0.nupkg.sha512"
+      "sha512": "sha512-4oaJL63M+/yuryu290WmJ39rmaDvrxsQKq8YD2FG0WjkfAHfHiM+sOO88lZbMIlb/sKZxvayRcxP/x2WY+0OjA==",
+      "path": "c4iicd/5.6.0",
+      "hashPath": "c4iicd.5.6.0.nupkg.sha512"
     },
     "DDS.NetCoreCommGateway/1.0.2": {
       "type": "package",

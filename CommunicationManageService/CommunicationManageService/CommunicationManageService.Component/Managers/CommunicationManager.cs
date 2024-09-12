@@ -14,15 +14,16 @@ using System.Timers;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers
 {
-    public class CommunicationManager: ICommunicationManager
+    public class CommunicationManager : ICommunicationManager
     {
         private static IMilpMsgPublisher _rmqSender;
-       
-        private ILogger<CommunicationManager> _logger;  
+
+        private ILogger<CommunicationManager> _logger;
         private IConfiguration _configuration;
         IEnumerable<ICommunicationHandler> _commHandlers;
         IMeshHandler _meshHandler;
         private IMapper _mapper;
+        private IConfitourDataUtil _ConfitourData;
 
         private Timer nodes_timer;
         private uint _NodesIntervalMs { get; }
@@ -33,7 +34,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             IConfiguration config,
             IEnumerable<ICommunicationHandler> commHandlers,
             IMeshHandler meshHandler,
-            IMapper mapper
+            IMapper mapper,
+            IConfitourDataUtil ConfitourData
             )
         {
             _rmqSender = rmqSender;
@@ -42,6 +44,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             _commHandlers = commHandlers;
             _meshHandler = meshHandler;
             _mapper = mapper;
+            _ConfitourData = ConfitourData;
 
             _NodesIntervalMs = uint.Parse(config.GetValue<string>(GeneralConsts.ProviderQueryIntervalMs, "2000"));
             nodes_timer = new Timer { Interval = _NodesIntervalMs, AutoReset = true };
@@ -60,7 +63,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             //}
 
             //return units;
-            var a= _meshHandler.GetUnitsData();
+            var a = _meshHandler.GetUnitsData();
             return a;
 
         }
@@ -77,18 +80,19 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         {
             await Task.Run(() =>
             {
-                IList<NodeInfo> Nodes = GetAllCommunicationUnits();
-                var msg = new CommunicationLib.MsgCommunicationNodes();
-                //TODO: SRC & DES
-                msg.Header = new CommonDB.Header() { Des = { ID = 111 }, Src = { ID = 111 } };
-                CommunicationDB.CommunicationInfo data = new CommunicationDB.CommunicationInfo();
-                data.LenNodes = Nodes.Count;
-                var a= _mapper.Map<CommunicationDB.NodeInfo>(Nodes[0]);
-               // data.Nodes = 
+                IList<NodeInfo> nodes = GetAllCommunicationUnits();
+                if (nodes.Count > 0)
+                {
+                    var msg = new CommunicationLib.MsgCommunicationNodes();
+                    //TODO: SRC & DES
+                    msg.Header = new CommonDB.Header() { Des = { ID = 111 }, Src = { ID = 111 } };
+                    CommunicationDB.CommunicationInfo data = new CommunicationDB.CommunicationInfo();
+                    data.LenNodes = nodes.Count;
+                    data.Nodes = _mapper.Map<CommunicationDB.NodeInfo[]>(nodes);
+                    msg.Data = data;
 
-                msg.Data = data;
-
-                _rmqSender.DistributeMessage(msg, CommonDB.MsgCategory.communication.ToString());
+                    _rmqSender.DistributeMessage(msg, CommonDB.MsgCategory.communication.ToString());
+                }
 
             });
         }

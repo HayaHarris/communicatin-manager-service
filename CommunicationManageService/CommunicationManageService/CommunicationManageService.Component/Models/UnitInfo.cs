@@ -7,21 +7,24 @@ using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
 {
-    public class UnitInfo
+    public class UnitTelemetry
     {
-        public int Id { get; set; }
-        public UnitTypes UnitType { get; set; }
+        public string TelemetryKey { get; set; }
+        public double TelemetryValue { get; set; }
     }
 
     public class NodeInfo
-    {
+    { 
+        public CommunicationType CommType { get; set; }
         public int Id { get; set; }
-       public string UnitName { get; set; }
-      //  public string IpAddress { get; set; }
-      //  public bool IsValid { get; set; }
-      //  public PositionGPS Position { get; set; }
-     //   public UnitInfo UnitInfo { get; set; }
-       // public CommunicationType CommType { get; set; }
-
+        public string UnitName { get; set; }
+        public string IpAddress { get; set; }
+        public int EntityId { get; set; }
+        public string EntityType { get; set; }
+        public int RemotePlatformID { get; set; }
+        public bool IsValid { get; set; }
+        public PositionGPS Position { get; set; }
+        public List<UnitTelemetry> Telemetries { get; set; }
+        
     }
 }

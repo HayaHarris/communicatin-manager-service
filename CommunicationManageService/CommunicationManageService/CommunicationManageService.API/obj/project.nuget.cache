@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "Lpy9Dp5CVKcsAWUUgYSxO4nLSfg0NQX2kTjClkBcfNxidewbBu1WMAjPfmfnTBvrX/7p0Ha7+mdRffFPGYJTEg==",
+  "dgSpecHash": "zpmWR7pnH4eFDkwE4EvDM9Edx0LZFUYuZcIG5MOCQqhLWV618IPH8gtjmEGru9YqKcwNlhSBsxUJLWi3n41Qxw==",
   "success": true,
   "projectFilePath": "D:\\Projects\\git\\communicationmanagerservice\\CommunicationManageService\\CommunicationManageService\\CommunicationManageService.API\\CommunicationManageService.API.csproj",
   "expectedPackageFiles": [
@@ -8,7 +8,7 @@
     "C:\\Users\\a313519365\\.nuget\\packages\\aspnetcore.healthchecks.ui.core\\5.0.1\\aspnetcore.healthchecks.ui.core.5.0.1.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\11.0.0\\automapper.extensions.microsoft.dependencyinjection.11.0.0.nupkg.sha512",
-    "C:\\Users\\a313519365\\.nuget\\packages\\c4iicd\\5.5.1\\c4iicd.5.5.1.nupkg.sha512",
+    "C:\\Users\\a313519365\\.nuget\\packages\\c4iicd\\5.6.0\\c4iicd.5.6.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\dds.netcorecommgateway\\1.0.2\\dds.netcorecommgateway.1.0.2.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\dnsclient\\1.4.0\\dnsclient.1.4.0.nupkg.sha512",
     "C:\\Users\\a313519365\\.nuget\\packages\\elasticsearch.net\\7.8.1\\elasticsearch.net.7.8.1.nupkg.sha512",
