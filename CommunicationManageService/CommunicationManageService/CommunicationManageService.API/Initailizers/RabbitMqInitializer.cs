@@ -1,4 +1,5 @@
 ﻿using C4iIcd.MsgCategory;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Models.Configurations;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.RabbitMQ.Handlers;
 using Microsoft.Extensions.Configuration;
@@ -46,10 +47,10 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers
             var rabbitMqConfigurationContent = File.ReadAllText(RABBITMQ_CONFIGURATION_PATH);
             var jsonObj = JsonConvert.DeserializeObject<RabbitMQConfiguration>(rabbitMqConfigurationContent);
 
-            jsonObj.HostName = _configuration["RABBIT_HOST"];
-            jsonObj.Port = Convert.ToInt32(_configuration["RABBIT_PORT"]);
-            jsonObj.Username = _configuration["RABBIT_USER"];
-            jsonObj.Password = _configuration["RABBIT_PASS"];
+            jsonObj.HostName = _configuration[GeneralConsts.RABBIT_HOST];
+            jsonObj.Port = Convert.ToInt32(_configuration[GeneralConsts.RABBIT_PORT]);
+            jsonObj.Username = _configuration[GeneralConsts.RABBIT_USER];
+            jsonObj.Password = _configuration[GeneralConsts.RABBIT_PASS];
 
             return jsonObj;
         }
@@ -61,6 +62,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers
             services.AddSingleton<IMilpMsgPublisher>(milpMsgPublisher);
 
             services.AddSingleton<IRabbitMQMessageHandler, GeneralMsgHandler>();
+            services.AddSingleton<IRabbitMQMessageHandler, MeshCommunicationMsgHandler>();
         }
     }
 }

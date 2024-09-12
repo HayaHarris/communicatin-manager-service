@@ -1,6 +1,7 @@
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration;
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers;
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Middleware;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 using HealthChecks.UI.Client;
 using log4net;
 using log4net.Config;
@@ -46,6 +47,8 @@ try
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen();
 
+    builder.Services.AddAutoMapper(typeof(MappingProfile));
+
     var app = builder.Build();
 
 
@@ -73,6 +76,7 @@ try
         });
     });
     app.Services.GetService(typeof(MainInitializer));
+    app.Services.GetService(typeof(ICommunicationManager));
     app.Run();
 
 
