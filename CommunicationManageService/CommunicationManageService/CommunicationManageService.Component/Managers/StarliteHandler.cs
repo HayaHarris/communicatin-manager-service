@@ -128,31 +128,5 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             return teles;
         }
 
-        //private NodeInfo SetNodeBaseData(CommunicationDB.GDTPlatformData unit, CommunicationDB.ADTPlatformData adtUnit)
-        //{
-        //    var info = null;
-        //    NodeInfo nodeInfo = new NodeInfo();
-        //    if(unit is null)
-        //    {
-        //        info = unit;
-        //    }
-        //    else if(adtUnit is null)
-        //    {
-        //        info = adtUnit;
-        //    }
-        //    if(info is not default(object))
-        //    {
-        //        nodeInfo.CommType = CommunicationType.GDT;
-
-        //        nodeInfo.IpAddress = info.IPAddress;
-        //        nodeInfo.UnitName = info.Name;
-        //        nodeInfo.EntityId = configUnit.EntityID;
-        //        nodeInfo.EntityType = configUnit.EntityType;
-
-        //        nodeInfo.Id = adtUnit.PlatformId;
-        //        nodeInfo.RemotePlatformID = configUnit.RemotePlatformID;
-        //        nodeInfo.IsValid = adtUnit.TotalPFL != 0;
-        //    }
-        //}
     }
 }

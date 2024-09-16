@@ -21,9 +21,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         private ILogger<CommunicationManager> _logger;
         private IConfiguration _configuration;
         IEnumerable<ICommunicationHandler> _commHandlers;
-        IStarLiteHandler _starLiteHandler;
         private IMapper _mapper;
-        private IConfitourDataUtil _ConfitourData;
 
         private Timer nodes_timer;
         private uint _NodesIntervalMs { get; }
@@ -33,8 +31,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             ILogger<CommunicationManager> logger,
             IConfiguration config,
             IEnumerable<ICommunicationHandler> commHandlers,
-            IMapper mapper,
-            IConfitourDataUtil ConfitourData
+            IMapper mapper
             )
         {
             _rmqSender = rmqSender;
@@ -42,7 +39,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             _configuration = config;
             _commHandlers = commHandlers;
             _mapper = mapper;
-            _ConfitourData = ConfitourData;
 
             _NodesIntervalMs = uint.Parse(config.GetValue<string>(GeneralConsts.ProviderQueryIntervalMs, "2000"));
             nodes_timer = new Timer { Interval = _NodesIntervalMs, AutoReset = true };
