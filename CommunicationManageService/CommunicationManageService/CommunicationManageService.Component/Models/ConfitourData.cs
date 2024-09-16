@@ -102,6 +102,7 @@ public class Starlite
 public class StarliteParameters
 {
     public Starlitebitfaults StarliteBitFaults { get; set; }
+    public Telemetries Telemetries { get; set; }
 }
 
 public class Starlitebitfaults

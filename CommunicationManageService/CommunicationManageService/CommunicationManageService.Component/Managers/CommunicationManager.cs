@@ -21,7 +21,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         private ILogger<CommunicationManager> _logger;
         private IConfiguration _configuration;
         IEnumerable<ICommunicationHandler> _commHandlers;
-        IMeshHandler _meshHandler;
+        IStarLiteHandler _starLiteHandler;
         private IMapper _mapper;
         private IConfitourDataUtil _ConfitourData;
 
@@ -33,7 +33,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             ILogger<CommunicationManager> logger,
             IConfiguration config,
             IEnumerable<ICommunicationHandler> commHandlers,
-            IMeshHandler meshHandler,
             IMapper mapper,
             IConfitourDataUtil ConfitourData
             )
@@ -42,7 +41,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             _logger = logger;
             _configuration = config;
             _commHandlers = commHandlers;
-            _meshHandler = meshHandler;
             _mapper = mapper;
             _ConfitourData = ConfitourData;
 
@@ -55,16 +53,14 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
         public IList<NodeInfo> GetAllCommunicationUnits()
         {
-            //List<NodeInfo> units=new List<NodeInfo>();
-            //foreach (var communication in _commHandlers)
-            //{
-            //    var a = communication.GetUnitsData();
-            //    units.AddRange(a);
-            //}
+            List<NodeInfo> units=new List<NodeInfo>();
+            foreach (var communication in _commHandlers)
+            {
+                var ad = communication.GetUnitsData();
+                units.AddRange(ad);
+            }
 
-            //return units;
-            var a = _meshHandler.GetUnitsData();
-            return a;
+            return units;
 
         }
 

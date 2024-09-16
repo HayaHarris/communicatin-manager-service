@@ -63,6 +63,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers
 
             services.AddSingleton<IRabbitMQMessageHandler, GeneralMsgHandler>();
             services.AddSingleton<IRabbitMQMessageHandler, MeshCommunicationMsgHandler>();
+            services.AddSingleton<IRabbitMQMessageHandler, StarliteCommunicationMsgHandler>();
         }
     }
 }

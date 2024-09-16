@@ -41,20 +41,26 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
 
             var isRabbitSupport = _config.GetValue<bool>(GeneralConsts.IsRabbitSupport, true);
             RabbitMqInitializer.RegisterHandlersAndPublishers(services);
+            services.AddSingleton<MainInitializer, MainInitializer>();
 
             if (isRabbitSupport)
             {
-               
+
                 services.AddSingleton<IInitializer, RabbitMqInitializer>();
             }
-            
-            services.AddSingleton<MainInitializer, MainInitializer>();
+
             services.AddSingleton<ICommunicationManager, CommunicationManager>();
-            services.AddSingleton<IMeshHandler, MeshHandler>();
 
-            services.AddSingleton<ICommunicationHandler, MeshHandler>();
+            services.AddSingleton<MeshHandler>();
+            services.AddSingleton<StarliteHandler>();
 
-               services.AddSingleton<IConfitourDataUtil, ConfitourDataUtil>();
+            services.AddSingleton<IMeshHandler>(sp=>sp.GetRequiredService< MeshHandler>());
+            services.AddSingleton<ICommunicationHandler>(sp => sp.GetRequiredService<MeshHandler>());
+
+            services.AddSingleton<IStarLiteHandler>(sp => sp.GetRequiredService<StarliteHandler>());
+            services.AddSingleton<ICommunicationHandler>(sp => sp.GetRequiredService<StarliteHandler>());
+
+            services.AddSingleton<IConfitourDataUtil, ConfitourDataUtil>();
 
 
             return services;
