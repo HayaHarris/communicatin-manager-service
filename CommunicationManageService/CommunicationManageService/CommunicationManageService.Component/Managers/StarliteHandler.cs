@@ -114,7 +114,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 else
                 {
                     var propertyValue = default(object);
-                    if (t.NodePropertyName == "UplChannelFrequency")
+                    if (t.NodePropertyName == GeneralConsts.GDTFrequency)
                     {
                         propertyValue = unit?.GetPropertyByName(t.NodePropertyName);
                     }

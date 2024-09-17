@@ -52,8 +52,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             List<NodeInfo> units=new List<NodeInfo>();
             foreach (var communication in _commHandlers)
             {
-                var ad = communication.GetUnitsData();
-                units.AddRange(ad);
+                var commUnits = communication.GetUnitsData();
+                units.AddRange(commUnits);
             }
 
             return units;

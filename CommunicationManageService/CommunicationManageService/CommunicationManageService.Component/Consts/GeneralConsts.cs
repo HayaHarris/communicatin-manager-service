@@ -23,5 +23,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts
         public const string MeshCommunicationType = "MESH_COMMUNICATION_TYPE";
         public const string GDTCommunicationType = "GDT_COMMUNICATION_TYPE";
         public const string ADTCommunicationType = "ADT_COMMUNICATION_TYPE";
+
+        public const string GDTFrequency = "UplChannelFrequency";
     }
 }
