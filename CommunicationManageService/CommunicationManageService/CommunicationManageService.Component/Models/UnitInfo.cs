@@ -25,6 +25,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public bool IsValid { get; set; }
         public PositionGPS Position { get; set; }
         public List<UnitTelemetry> Telemetries { get; set; }
-        
+        public int PathQuality { get; set; }
+        public List<int> OptimalPath {  get; set; }
     }
 }

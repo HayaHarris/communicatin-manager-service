@@ -12,7 +12,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
             CreateMap<UnitTelemetry, CommunicationDB.UnitTelemetry>().ReverseMap();
 
             CreateMap<NodeInfo, CommunicationDB.NodeInfo>()
-             .ForMember(dest => dest.LenTelemetries, opt => opt.MapFrom(src => src.Telemetries.Count));
+             .ForMember(dest => dest.LenTelemetries, opt => opt.MapFrom(src => src.Telemetries.Count))
+             .ForMember(dest => dest.LenOptimalPath, opt => opt.MapFrom(src => src.OptimalPath.Count));
 
 
             CreateMap<PositionGPS, CommunicationDB.PositionGPS>().ReverseMap();
@@ -21,6 +22,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
             #region confitour
             CreateMap<Unit, CommunicationUnits>().ReverseMap();
             CreateMap<TelemetryValue, MeshTelemetry>().ReverseMap();
+            CreateMap<TelemetryValue, GDTTelemetry>().ReverseMap();
             #endregion
 
         }

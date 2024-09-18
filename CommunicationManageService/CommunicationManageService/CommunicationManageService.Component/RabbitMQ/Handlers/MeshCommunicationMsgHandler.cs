@@ -24,8 +24,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.RabbitM
             var msg = new MsgMeshCommunication();
             msg.ToDeMarshal(messageReceivedEventArgs.MessageBody);
             _MeshHandler.ReceiveUnitData(msg);
-            //  _logger.LogInformation($"Message {msg.GetType().Name} received.");
-            // EventsManager.InvokeCommunicationStatusMsgReceived(this, new MilpMsgEventArgs(msg));
         }
     }
 }

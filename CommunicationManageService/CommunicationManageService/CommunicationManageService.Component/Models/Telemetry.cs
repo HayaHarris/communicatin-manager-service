@@ -6,11 +6,18 @@ using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
 {
-    public class MeshTelemetry
+    public class BaseTelemetry
     {
         public int Id { get; set; }
         public string Name { get; set; }
         public string NodePropertyName { get; set; }
         public string CommType { get; set; }
+    }
+    public class MeshTelemetry: BaseTelemetry
+    {
+    }
+
+    public class GDTTelemetry:BaseTelemetry
+    {
     }
 }

@@ -19,7 +19,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
     public class MeshHandler : IMeshHandler
     {
-        // private static IMilp _rmqReqResSender;
+
         private readonly ILogger<MeshHandler> _logger;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
@@ -29,7 +29,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         private IList<MeshTelemetry> meshTelemetry;
         public MeshHandler(ILogger<MeshHandler> logger, IConfiguration config, IMapper mapper, IConfitourDataUtil confitourData)
         {
-            //_rmqReqResSender = rmqReqResSender;
             _logger = logger;
             _configuration = config;
             _mapper = mapper;
@@ -59,13 +58,13 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 node.CommType = CommunicationType.Mesh;
                 var configUnit = _ConfitourData.ConfitourUnits.First(c => c.UnitId == node.Id && c.UnitType == _configuration[GeneralConsts.MeshCommunicationType]);
                 var meshNode = commMsg?.Data.Nodes?.Where(n => n.Id == node.Id).FirstOrDefault();
+
                 node.EntityId = configUnit.EntityID;
                 node.EntityType = configUnit.EntityType;
 
-                //List<UnitTelemetry> tele = new List<UnitTelemetry>();
-                //tele.Add(new UnitTelemetry() { TelemetryKey = "Temp", TelemetryValue = meshNode.FpgaTemp });
-                //tele.Add(new UnitTelemetry() { TelemetryKey="Volatge",TelemetryValue=meshNode.BatteryVoltage });
-                ////tele.Add(new UnitTelemetry() { TelemetryKey="",TelemetryValue= meshNode. });
+                var optimalPath = commMsg?.Data?.Paths?.Where(p => p.NodesList?.ToList().First() == node.Id && p.IsOptimal == true).FirstOrDefault();
+                node.OptimalPath = optimalPath?.NodesList.ToList() ?? new List<int>() { node.Id, node.Id };
+                node.PathQuality = optimalPath is not null ? optimalPath.PathQuality : 0;
 
                 List<UnitTelemetry> tele = SetNodeTelemetries(meshNode);
                 node.Telemetries = tele;
@@ -79,7 +78,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             meshTelemetry?.ToList().ForEach(t =>
             {
                 var propertyValue = meshNode?.GetPropertyByName(t.NodePropertyName);
-                if(propertyValue is not null) teles.Add(new UnitTelemetry() { TelemetryKey = t.Id.ToString(), TelemetryValue = Convert.ToDouble(propertyValue) });
+                if (propertyValue is not null) teles.Add(new UnitTelemetry() { TelemetryKey = t.Id.ToString(), TelemetryValue = Convert.ToDouble(propertyValue) });
             });
             return teles;
         }

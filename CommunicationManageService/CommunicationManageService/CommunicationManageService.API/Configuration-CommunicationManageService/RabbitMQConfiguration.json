@@ -48,6 +48,11 @@
         "ClassName": "Elta.Software.Rob.Backend.CommunicationManageService.Component.RabbitMQ.Handlers.MeshCommunicationMsgHandler",
         "QueueNames": [ "CommunicationManageService.Queue" ],
         "Types": [ "MsgMeshCommunication" ]
+      },
+      {
+        "ClassName": "Elta.Software.Rob.Backend.CommunicationManageService.Component.RabbitMQ.Handlers.StarliteCommunicationMsgHandler",
+        "QueueNames": [ "CommunicationManageService.Queue" ],
+        "Types": [ "MsgStarLiteCommunication" ]
       }
     ]
   }
