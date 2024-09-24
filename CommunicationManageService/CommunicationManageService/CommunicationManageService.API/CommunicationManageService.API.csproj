@@ -64,4 +64,10 @@
     </Content>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Configuration-CommunicationManageService\DdsConfig.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
