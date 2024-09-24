@@ -53,7 +53,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                     var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == unit.PlatformId && c.UnitType == _configuration[GeneralConsts.GDTCommunicationType]);
 
                     NodeInfo nodeInfo = new NodeInfo();
-                    nodeInfo.CommType = CommunicationType.GDT;
+                    nodeInfo.CommType = CommunicationType.Starlite;
 
                     nodeInfo.IpAddress = unit.IPAddress;
                     nodeInfo.UnitName = unit.Name;
@@ -82,7 +82,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == adtUnit.PlatformId && c.UnitType == _configuration[GeneralConsts.ADTCommunicationType]);
 
                 NodeInfo nodeInfo = new NodeInfo();
-                nodeInfo.CommType = CommunicationType.GDT;
+                nodeInfo.CommType = CommunicationType.Starlite;
 
                 nodeInfo.IpAddress = adtUnit.IPAddress;
                 nodeInfo.UnitName = adtUnit.Name;
