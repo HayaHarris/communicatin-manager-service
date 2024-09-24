@@ -17,7 +17,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums
     public enum CommunicationType
     {
         Mesh = 0,
-        GDT = 1,
+        Starlite = 1,
         Selolar=2
     }
 }
