@@ -56,8 +56,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             meshUnits?.ToList().ForEach(node =>
             {
                 node.CommType = CommunicationType.Mesh;
-                var configUnit = _ConfitourData.ConfitourUnits.First(c => c.UnitId == node.Id && c.UnitType == _configuration[GeneralConsts.MeshCommunicationType]);
-                var meshNode = commMsg?.Data.Nodes?.Where(n => n.Id == node.Id).FirstOrDefault();
+                var configUnit = _ConfitourData.ConfitourUnits.First(c => c.UnitIp == node.IpAddress && c.UnitType == _configuration[GeneralConsts.MeshCommunicationType]);
+                var meshNode = commMsg?.Data.Nodes?.Where(n => n.IpAddress == node.IpAddress).FirstOrDefault();
 
                 node.EntityId = configUnit.EntityID;
                 node.EntityType = configUnit.EntityType;
