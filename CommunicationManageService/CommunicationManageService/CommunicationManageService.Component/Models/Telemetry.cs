@@ -12,6 +12,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public string Name { get; set; }
         public string NodePropertyName { get; set; }
         public string CommType { get; set; }
+        public bool Visibility { get; set; }
     }
     public class MeshTelemetry: BaseTelemetry
     {

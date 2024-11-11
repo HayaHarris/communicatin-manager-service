@@ -80,6 +80,7 @@ public class TelemetryValue
     public string Name { get; set; }
     public string NodePropertyName { get; set; }
     public string CommType { get; set; }
+    public bool Visibility { get; set; }
 }
 
 public class MeshbitfaultsBatteryscale
