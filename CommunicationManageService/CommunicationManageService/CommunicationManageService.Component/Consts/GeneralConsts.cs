@@ -25,5 +25,10 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts
         public const string ADTCommunicationType = "ADT_COMMUNICATION_TYPE";
 
         public const string GDTFrequency = "UplChannelFrequency";
+
+        public const string RSSI1 = "RSSI-1";
+        public const string SNR1 = "SNR-1";
+        public const string RSSI2 = "RSSI-2";
+        public const string SNR2 = "SNR-2";
     }
 }
