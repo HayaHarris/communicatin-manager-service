@@ -7,6 +7,16 @@ using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
 {
+    public class UpperLower
+    {
+        public double Upper { get; set; }
+        public double Lower { get; set; }
+    }
+    public class Signal
+    {
+       public string TypeName { get; set; }
+       public List<UpperLower> Signals { get; set; }
+    }
     public class UnitTelemetry
     {
         public string TelemetryKey { get; set; }
@@ -25,6 +35,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public bool IsValid { get; set; }
         public PositionGPS Position { get; set; }
         public List<UnitTelemetry> Telemetries { get; set; }
+        public List<Signal> SignalData { get; set; }
         public int PathQuality { get; set; }
         public List<int> OptimalPath {  get; set; }
     }

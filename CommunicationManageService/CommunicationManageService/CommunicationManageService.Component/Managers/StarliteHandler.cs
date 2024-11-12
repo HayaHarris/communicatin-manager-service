@@ -67,6 +67,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                     nodeInfo.Telemetries = SetNodeTelemetries(unit);
                     nodeInfo.OptimalPath = new List<int>() { unit.PlatformId, unit.PlatformId };
 
+                    nodeInfo.SignalData = new List<Signal>();
+
                     starliteUnits.Add(nodeInfo);
 
                     SetAdtNodesInfo(unit);
@@ -97,10 +99,35 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 nodeInfo.OptimalPath = new List<int>() { adtUnit.PlatformId, unit.PlatformId };
                 nodeInfo.PathQuality = adtUnit.LinkQualityAnt;
 
+                nodeInfo.SignalData = SetSignalsData(adtUnit);
+
                 starliteUnits.Add(nodeInfo);
             });
         }
 
+        private List<Signal> SetSignalsData(CommunicationDB.ADTPlatformData adtUnit)
+        {
+            List<Signal> signals= new List<Signal>();
+
+            UpperLower upperLower = new UpperLower();
+            upperLower.Lower = Convert.ToDouble(adtUnit.ANT1?.TerminalSNR);
+            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalSNR);
+            signals.Add(new Signal() { TypeName = GeneralConsts.SNR1, Signals = new List<UpperLower> { upperLower } });
+
+            upperLower.Lower = Convert.ToDouble(adtUnit.ANT2?.TerminalSNR);
+            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalSNR);
+            signals.Add(new Signal() { TypeName = GeneralConsts.SNR2, Signals = new List<UpperLower> { upperLower } });
+
+            upperLower.Lower = Convert.ToDouble(adtUnit.ANT1?.TerminalRSSI);
+            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalRSSI);
+            signals.Add(new Signal() { TypeName = GeneralConsts.RSSI1, Signals = new List<UpperLower> { upperLower } });
+
+            upperLower.Lower = Convert.ToDouble(adtUnit.ANT2?.TerminalRSSI);
+            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalRSSI);
+            signals.Add(new Signal() { TypeName = GeneralConsts.RSSI2, Signals = new List<UpperLower> { upperLower } });
+
+            return signals;
+        }
         private List<UnitTelemetry> SetNodeTelemetries(CommunicationDB.GDTPlatformData unit, CommunicationDB.ADTPlatformData adtUnit = null)
         {
             List<UnitTelemetry> teles = new List<UnitTelemetry>();
