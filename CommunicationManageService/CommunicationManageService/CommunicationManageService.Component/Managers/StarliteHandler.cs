@@ -110,20 +110,20 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             List<Signal> signals= new List<Signal>();
 
             UpperLower upperLower = new UpperLower();
-            upperLower.Lower = Convert.ToDouble(adtUnit.ANT1?.TerminalSNR);
-            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalSNR);
+            upperLower.Upper = Convert.ToDouble(adtUnit.ANT1?.TerminalSNR);
+            upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalSNR);
             signals.Add(new Signal() { TypeName = GeneralConsts.SNR1, Signals = new List<UpperLower> { upperLower } });
 
-            upperLower.Lower = Convert.ToDouble(adtUnit.ANT2?.TerminalSNR);
-            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalSNR);
+            upperLower.Upper = Convert.ToDouble(adtUnit.ANT2?.TerminalSNR);
+            upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalSNR);
             signals.Add(new Signal() { TypeName = GeneralConsts.SNR2, Signals = new List<UpperLower> { upperLower } });
 
-            upperLower.Lower = Convert.ToDouble(adtUnit.ANT1?.TerminalRSSI);
-            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalRSSI);
+            upperLower.Upper = Convert.ToDouble(adtUnit.ANT1?.TerminalRSSI);
+            upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalRSSI);
             signals.Add(new Signal() { TypeName = GeneralConsts.RSSI1, Signals = new List<UpperLower> { upperLower } });
 
-            upperLower.Lower = Convert.ToDouble(adtUnit.ANT2?.TerminalRSSI);
-            upperLower.Upper = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalRSSI);
+            upperLower.Upper = Convert.ToDouble(adtUnit.ANT2?.TerminalRSSI);
+            upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalRSSI);
             signals.Add(new Signal() { TypeName = GeneralConsts.RSSI2, Signals = new List<UpperLower> { upperLower } });
 
             return signals;
