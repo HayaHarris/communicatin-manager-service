@@ -48,7 +48,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers
             var jsonObj = JsonConvert.DeserializeObject<RabbitMQConfiguration>(rabbitMqConfigurationContent);
 
             jsonObj.HostName = _configuration[GeneralConsts.RABBIT_HOST];
-            jsonObj.Port = Convert.ToInt32(_configuration[GeneralConsts.RABBIT_PORT]);
+            jsonObj.Port = _configuration[GeneralConsts.RABBIT_PORT];
             jsonObj.Username = _configuration[GeneralConsts.RABBIT_USER];
             jsonObj.Password = _configuration[GeneralConsts.RABBIT_PASS];
 
