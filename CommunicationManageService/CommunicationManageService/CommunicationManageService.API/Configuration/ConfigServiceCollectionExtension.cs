@@ -23,7 +23,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
             services.AddHttpClient();
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "CommunicationService", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "CommunicationManagerService", Version = "v1" });
             });
 
             services.AddCors(options =>

@@ -18,7 +18,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
     {
     }
 
-    public class GDTTelemetry:BaseTelemetry
+    public class StarliteTelemetry:BaseTelemetry
     {
     }
 }

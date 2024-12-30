@@ -11,7 +11,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
     {
         IList<CommunicationUnits> ConfitourUnits { get; }
         IList<MeshTelemetry> MeshTelemetries { get; }
-        IList<GDTTelemetry> GDTTelemetries { get; }
+        IList<StarliteTelemetry> GDTTelemetries { get; }
 
     }
 }

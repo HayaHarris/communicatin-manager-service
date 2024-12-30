@@ -68,8 +68,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 node.PathQuality = optimalPath is not null ? optimalPath.PathQuality : 0;
 
                 node.SignalData = SetNodeSignalData(meshNode, commMsg?.Data.Nodes?.ToList());
-                List<UnitTelemetry> tele = SetNodeTelemetries(meshNode);
-                node.Telemetries = tele;
 
             });
         }
@@ -108,15 +106,5 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             return signals;
         }
 
-        private List<UnitTelemetry> SetNodeTelemetries(CommunicationDB.MeshNodeInfo meshNode)
-        {
-            List<UnitTelemetry> teles = new List<UnitTelemetry>();
-            meshTelemetry?.ToList().ForEach(t =>
-            {
-                var propertyValue = meshNode?.GetPropertyByName(t.NodePropertyName);
-                if (propertyValue is not null) teles.Add(new UnitTelemetry() { TelemetryKey = t.Id.ToString(), TelemetryValue = Convert.ToDouble(propertyValue) });
-            });
-            return teles;
-        }
     }
 }

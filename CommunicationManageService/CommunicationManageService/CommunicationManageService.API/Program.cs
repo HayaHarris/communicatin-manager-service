@@ -55,7 +55,7 @@ try
     app.UseSwagger();
     app.UseDeveloperExceptionPage();
 
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "CommunicationService v1"));
+    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "CommunicationManagerService v1"));
 
 
     app.UseCors("ClientPermission");
