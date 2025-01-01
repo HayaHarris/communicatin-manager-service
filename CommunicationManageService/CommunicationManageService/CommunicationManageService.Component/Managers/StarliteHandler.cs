@@ -54,8 +54,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
                     NodeInfo nodeInfo = SetPlatfomBaseProperties(unit.Base, configUnit);
                     nodeInfo.CommType = CommunicationType.Starlite_GDT;
-
-                    nodeInfo.Telemetries = SetNodeTelemetries(unit);
                     nodeInfo.OptimalPath = new List<int>() { unit.Base.PlatformID, unit.Base.PlatformID };
 
                     nodeInfo.SignalData = new List<Signal>();
@@ -76,8 +74,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
                 NodeInfo nodeInfo = SetPlatfomBaseProperties(adtUnit.Base, configUnit);
                 nodeInfo.CommType = CommunicationType.Starlite_ADT;
-
-                nodeInfo.Telemetries = SetNodeTelemetries(unit, adtUnit);
                 nodeInfo.OptimalPath = new List<int>() { adtUnit.Base.PlatformID, unit.Base.PlatformID };
                 nodeInfo.PathQuality = adtUnit.LinkQualityAnt;
 
@@ -126,32 +122,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             signals.Add(new Signal() { TypeName = GeneralConsts.RSSI2, Signals = new List<UpperLower> { upperLower } });
 
             return signals;
-        }
-        private List<UnitTelemetry> SetNodeTelemetries(CommunicationDB.GDTPlatformData unit, CommunicationDB.ADTPlatformData adtUnit = null)
-        {
-            List<UnitTelemetry> teles = new List<UnitTelemetry>();
-            gdtTelemetries?.ToList().ForEach(t =>
-            {
-                if (adtUnit is null)
-                {
-                    var propertyValue = unit?.GetPropertyByName(t.NodePropertyName);
-                    if (propertyValue is not null) teles.Add(new UnitTelemetry() { TelemetryKey = t.Id.ToString(), TelemetryValue = Convert.ToDouble(propertyValue) });
-                }
-                else
-                {
-                    var propertyValue = default(object);
-                    if (t.NodePropertyName == GeneralConsts.GDTFrequency)
-                    {
-                        propertyValue = unit?.GetPropertyByName(t.NodePropertyName);
-                    }
-                    else
-                    {
-                        propertyValue = adtUnit?.GetPropertyByName(t.NodePropertyName);
-                    }
-                    if (propertyValue is not null) teles.Add(new UnitTelemetry() { TelemetryKey = t.Id.ToString(), TelemetryValue = Convert.ToDouble(propertyValue) });
-                }
-            });
-            return teles;
         }
 
     }
