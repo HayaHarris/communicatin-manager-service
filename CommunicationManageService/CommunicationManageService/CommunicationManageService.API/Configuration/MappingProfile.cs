@@ -9,6 +9,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
         {
             CreateMap<CommunicationDB.MeshNodeInfo, NodeInfo>().ReverseMap();
             CreateMap<CommunicationDB.PositionGPS, PositionGPS>().ReverseMap();
+            CreateMap<CommunicationDB.UnitTelemetry, UnitTelemetry>().ReverseMap();
             CreateMap<UnitTelemetry, CommunicationDB.UnitTelemetry>().ReverseMap();
             CreateMap<CommunicationDB.UnitTelemetry,UnitTelemetry>().ReverseMap();
 

@@ -97,6 +97,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             nodeInfo.EntityType = configUnit.EntityType;
 
             nodeInfo.RemotePlatformID = configUnit.RemotePlatformID;
+            nodeInfo.Telemetries = _mapper.Map<List<UnitTelemetry>>(baseProp.Telemetries);
+            
 
             return nodeInfo;
         }
