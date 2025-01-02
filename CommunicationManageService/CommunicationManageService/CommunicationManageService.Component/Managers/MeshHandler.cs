@@ -27,7 +27,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         IConfitourDataUtil _ConfitourData;
 
         private IList<NodeInfo> meshUnits;
-        private IList<MeshTelemetry> meshTelemetry;
         public MeshHandler(ILogger<MeshHandler> logger, IConfiguration config, IMapper mapper, IConfitourDataUtil confitourData)
         {
             _logger = logger;
@@ -37,7 +36,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             meshUnits = new List<NodeInfo>();
             _ConfitourData = confitourData;
 
-            meshTelemetry = _ConfitourData.MeshTelemetries.Where(c => c.CommType != "Mesh" || c.CommType != "All")?.ToList();
         }
 
         public IList<NodeInfo> GetUnitsData()

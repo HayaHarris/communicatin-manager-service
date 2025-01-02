@@ -23,9 +23,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
         public IList<CommunicationUnits> ConfitourUnits { get; private set; }
 
-        public IList<MeshTelemetry> MeshTelemetries { get; private set; }
-
-        public IList<StarliteTelemetry> GDTTelemetries { get; private set; }
 
         public ConfitourDataUtil
             (
@@ -60,14 +57,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                     List<CommunicationUnits> nodes = _mapper.Map<List<CommunicationUnits>>(data.parameters.CommunicationUnits.parameter.value);
 
                     ConfitourUnits = nodes;
-                   
-                    List<MeshTelemetry> telemetrys = _mapper.Map<List<MeshTelemetry>>(data.Mesh.parameters.Telemetries.parameter.value);
-
-                    MeshTelemetries = telemetrys;
-
-                    List<StarliteTelemetry> GDTTelemetrys = _mapper.Map<List<StarliteTelemetry>>(data.Starlite.parameters.Telemetries.parameter.value);
-
-                    GDTTelemetries = GDTTelemetrys;
 
                 }
 

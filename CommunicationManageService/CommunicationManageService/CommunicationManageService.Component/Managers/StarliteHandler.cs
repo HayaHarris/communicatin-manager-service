@@ -20,7 +20,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         IConfitourDataUtil _confitourData;
 
         private IList<NodeInfo> starliteUnits;
-        private IList<StarliteTelemetry> gdtTelemetries;
 
         public StarliteHandler(ILogger<StarliteHandler> logger,
             IMapper mapper,
@@ -34,7 +33,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             _configuration = configuration;
 
             starliteUnits = new List<NodeInfo>();
-            gdtTelemetries = _confitourData.GDTTelemetries.Where(c => c.CommType != "GDT" || c.CommType != "All")?.ToList();
         }
         public IList<NodeInfo> GetUnitsData()
         {
