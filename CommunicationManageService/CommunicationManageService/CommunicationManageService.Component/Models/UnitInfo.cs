@@ -21,6 +21,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
     {
         public string TelemetryKey { get; set; }
         public double TelemetryValue { get; set; }
+        public string TelemetryValid { get; set; }
     }
 
     public class NodeInfo

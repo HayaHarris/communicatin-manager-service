@@ -14,7 +14,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             return propertyName switch
             {
                 nameof(obj.UplChannelFrequency) => obj.UplChannelFrequency,
-                nameof(obj.TempVal) => obj.TempVal,
+                nameof(obj.Base.TempVal) => obj.Base.TempVal,
             };
         }
 
@@ -22,7 +22,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         {
             return propertyName switch
             {
-                nameof(obj.TempVal) => obj.TempVal,
+                nameof(obj.Base.TempVal) => obj.Base.TempVal,
             };
         }
     }

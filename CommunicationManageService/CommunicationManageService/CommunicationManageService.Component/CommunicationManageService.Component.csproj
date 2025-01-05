@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="12.0.1" />
-    <PackageReference Include="C4iIcd" Version="5.8.5" />
+    <PackageReference Include="C4iIcd" Version="5.9.1" />
     <PackageReference Include="MilpNG.Reports.Net.Utils" Version="1.0.3-Alpha" />
     <PackageReference Include="MongoDBGateway" Version="4.1.0" />
     <PackageReference Include="RoboticsRabbitMQGateway" Version="1.0.1" />

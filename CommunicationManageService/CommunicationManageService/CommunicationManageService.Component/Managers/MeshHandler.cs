@@ -27,7 +27,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         IConfitourDataUtil _ConfitourData;
 
         private IList<NodeInfo> meshUnits;
-        private IList<MeshTelemetry> meshTelemetry;
         public MeshHandler(ILogger<MeshHandler> logger, IConfiguration config, IMapper mapper, IConfitourDataUtil confitourData)
         {
             _logger = logger;
@@ -37,7 +36,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             meshUnits = new List<NodeInfo>();
             _ConfitourData = confitourData;
 
-            meshTelemetry = _ConfitourData.MeshTelemetries.Where(c => c.CommType != "Mesh" || c.CommType != "All")?.ToList();
         }
 
         public IList<NodeInfo> GetUnitsData()
@@ -68,8 +66,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 node.PathQuality = optimalPath is not null ? optimalPath.PathQuality : 0;
 
                 node.SignalData = SetNodeSignalData(meshNode, commMsg?.Data.Nodes?.ToList());
-                List<UnitTelemetry> tele = SetNodeTelemetries(meshNode);
-                node.Telemetries = tele;
 
             });
         }
@@ -108,15 +104,5 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             return signals;
         }
 
-        private List<UnitTelemetry> SetNodeTelemetries(CommunicationDB.MeshNodeInfo meshNode)
-        {
-            List<UnitTelemetry> teles = new List<UnitTelemetry>();
-            meshTelemetry?.ToList().ForEach(t =>
-            {
-                var propertyValue = meshNode?.GetPropertyByName(t.NodePropertyName);
-                if (propertyValue is not null) teles.Add(new UnitTelemetry() { TelemetryKey = t.Id.ToString(), TelemetryValue = Convert.ToDouble(propertyValue) });
-            });
-            return teles;
-        }
     }
 }
