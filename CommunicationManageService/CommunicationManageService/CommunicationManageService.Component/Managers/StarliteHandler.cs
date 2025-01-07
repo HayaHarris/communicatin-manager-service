@@ -107,19 +107,19 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             UpperLower upperLower = new UpperLower();
             upperLower.Upper = Convert.ToDouble(adtUnit.ANT1?.TerminalSNR);
             upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalSNR);
-            signals.Add(new Signal() { TypeName = GeneralConsts.SNR1, Signals = new List<UpperLower> { upperLower } });
+            signals.Add(new Signal() { TypeName = GeneralConsts.SNR1, Signals = new List<UpperLower> { new UpperLower() {Lower= upperLower.Lower,Upper=upperLower.Upper } } });
 
             upperLower.Upper = Convert.ToDouble(adtUnit.ANT2?.TerminalSNR);
             upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalSNR);
-            signals.Add(new Signal() { TypeName = GeneralConsts.SNR2, Signals = new List<UpperLower> { upperLower } });
+            signals.Add(new Signal() { TypeName = GeneralConsts.SNR2, Signals = new List<UpperLower> { new UpperLower() { Lower = upperLower.Lower, Upper = upperLower.Upper } } });
 
             upperLower.Upper = Convert.ToDouble(adtUnit.ANT1?.TerminalRSSI);
             upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT1?.TerminalRSSI);
-            signals.Add(new Signal() { TypeName = GeneralConsts.RSSI1, Signals = new List<UpperLower> { upperLower } });
+            signals.Add(new Signal() { TypeName = GeneralConsts.RSSI1, Signals = new List<UpperLower> { new UpperLower() { Lower = upperLower.Lower, Upper = upperLower.Upper } } });
 
             upperLower.Upper = Convert.ToDouble(adtUnit.ANT2?.TerminalRSSI);
             upperLower.Lower = Convert.ToDouble(adtUnit.RemoteANT2?.TerminalRSSI);
-            signals.Add(new Signal() { TypeName = GeneralConsts.RSSI2, Signals = new List<UpperLower> { upperLower } });
+            signals.Add(new Signal() { TypeName = GeneralConsts.RSSI2, Signals = new List<UpperLower> { new UpperLower() { Lower = upperLower.Lower, Upper = upperLower.Upper } } });
 
             return signals;
         }
