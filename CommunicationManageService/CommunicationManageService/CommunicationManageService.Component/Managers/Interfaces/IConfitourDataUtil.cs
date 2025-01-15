@@ -10,8 +10,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
     public interface IConfitourDataUtil
     {
         IList<CommunicationUnits> ConfitourUnits { get; }
-        IList<MeshTelemetry> MeshTelemetries { get; }
-        IList<GDTTelemetry> GDTTelemetries { get; }
 
     }
 }

@@ -16,13 +16,12 @@ public class Mesh
 
 public class MeshParameters
 {
-    public MeshbitfaultsTemperaturescale MeshBitFaultsTemperatureScale { get; set; }
-    public Meshbitfaults MeshBitFaults { get; set; }
+    public TelemetriesTemperaturescale TelemetriesTemperatureScale { get; set; }
     public Telemetries Telemetries { get; set; }
-    public MeshbitfaultsBatteryscale MeshBitFaultsBatteryScale { get; set; }
+    public TelemetriesBatteryscale TelemetriesBatteryScale { get; set; }
 }
 
-public class MeshbitfaultsTemperaturescale
+public class TelemetriesTemperaturescale
 {
     public Package package { get; set; }
     public LayerScaleParameter parameter { get; set; }
@@ -40,27 +39,6 @@ public class LayerScale
     public string LevelType { get; set; }
 }
 
-public class Meshbitfaults
-{
-    public Package package { get; set; }
-    public MeshFaultParameter parameter { get; set; }
-}
-
-public class MeshFaultParameter
-{
-    public string path { get; set; }
-    public MeshFault[] value { get; set; }
-    public string schema { get; set; }
-}
-
-public class MeshFault
-{
-    public int FaultId { get; set; }
-    public string FaultDescription { get; set; }
-    public string NodePropertyName { get; set; }
-    public string Parameter { get; set; }
-    public string childPath { get; set; }
-}
 
 public class Telemetries
 {
@@ -81,9 +59,11 @@ public class TelemetryValue
     public string NodePropertyName { get; set; }
     public string CommType { get; set; }
     public bool Visibility { get; set; }
+    public string Parameter { get; set; }
+    public string childPath { get; set; }
 }
 
-public class MeshbitfaultsBatteryscale
+public class TelemetriesBatteryscale
 {
     public Package package { get; set; }
     public LayerScaleParameter parameter { get; set; }
