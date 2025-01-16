@@ -46,7 +46,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         public void ReceiveUnitData(IMilpMessage msg)
         {
             var commMsg = msg as CommunicationLib.MsgMeshCommunication;
-            meshUnits = default;
+
+            meshUnits = new List<NodeInfo>();
 
             if (commMsg is not null)
             {
