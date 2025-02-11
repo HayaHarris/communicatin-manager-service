@@ -47,6 +47,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         {
             var commMsg = msg as CommunicationLib.MsgMeshCommunication;
 
+            meshUnits = new List<NodeInfo>();
+
             if (commMsg is not null)
             {
                 meshUnits = _mapper.Map<NodeInfo[]>(commMsg?.Data.Nodes);
