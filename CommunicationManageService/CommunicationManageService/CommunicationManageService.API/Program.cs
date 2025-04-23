@@ -1,6 +1,7 @@
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration;
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers;
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Middleware;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 using HealthChecks.UI.Client;
 using log4net;
@@ -50,7 +51,7 @@ try
     builder.Services.AddAutoMapper(typeof(MappingProfile));
 
     var app = builder.Build();
-
+    app.AddConsulMonitor(builder.Configuration, logger, environment);
 
     app.UseSwagger();
     app.UseDeveloperExceptionPage();
@@ -69,9 +70,9 @@ try
     {
         endpoints.MapControllers();
 
-        endpoints.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+        endpoints.MapHealthChecks("/health/isAlive", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
         {
-            Predicate = _ => true,
+            Predicate = check => check.Name == ConsulConsts.AliveName,
             ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
         });
     });
