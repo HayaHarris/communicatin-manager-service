@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Elasticsearch.Net;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
@@ -56,16 +57,28 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
                     nodeInfo.SignalData = new List<Signal>();
 
-                    starliteUnits.Add(nodeInfo);
+                    
 
-                    SetAdtNodesInfo(unit);
+                    var gdtSignals=SetAdtNodesInfo(unit);
+                    nodeInfo.SignalData = gdtSignals;
+
+                    starliteUnits.Add(nodeInfo);
 
                 });
             }
         }
 
-        private void SetAdtNodesInfo(CommunicationDB.GDTPlatformData unit)
+        private List<Signal> SetAdtNodesInfo(CommunicationDB.GDTPlatformData unit)
         {
+            List<Signal> gdtSignals = new();
+
+            var SNR1 = new Signal() { TypeName = GeneralConsts.SNR1,Signals=new() };
+            var SNR2 = new Signal() { TypeName = GeneralConsts.SNR2, Signals = new() };
+            var RSSI1 = new Signal() { TypeName = GeneralConsts.RSSI1, Signals = new() };
+            var RSSI2 = new Signal() { TypeName = GeneralConsts.RSSI2, Signals = new() };
+
+            string namesByOrder = "";
+
             unit.LinkParametersStructure?.ToList().ForEach(adtUnit =>
             {
                 var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == adtUnit.Base.PlatformID && c.UnitType == _configuration[GeneralConsts.ADTCommunicationType]);
@@ -75,10 +88,32 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
                 nodeInfo.OptimalPath = new List<int>() { adtUnit.Base.PlatformID, unit.Base.PlatformID };
                 nodeInfo.PathQuality = adtUnit.LinkQualityAnt;
 
-                nodeInfo.SignalData = SetSignalsData(adtUnit);
+                var adtSignals = SetSignalsData(adtUnit);
+                namesByOrder = $"{namesByOrder};{nodeInfo.UnitName}";
+                nodeInfo.SignalData = adtSignals;
+
 
                 starliteUnits.Add(nodeInfo);
+
+                var _snr1 = adtSignals.Find(s => s.TypeName == GeneralConsts.SNR1).Signals;
+                var _snr2 = adtSignals.Find(s => s.TypeName == GeneralConsts.SNR2).Signals;
+                var _RSSI1 = adtSignals.Find(s => s.TypeName == GeneralConsts.RSSI1).Signals;
+                var _RSSI2 = adtSignals.Find(s => s.TypeName == GeneralConsts.RSSI2).Signals;
+
+                SNR1.Signals.AddRange(_snr1);
+                SNR2.Signals.AddRange(_snr2);
+                RSSI1.Signals.AddRange(_RSSI1);
+                RSSI2.Signals.AddRange(_RSSI2);
             });
+
+            gdtSignals.Add(SNR1);
+            gdtSignals.Add(SNR2);
+            gdtSignals.Add(RSSI1);
+            gdtSignals.Add(RSSI2);
+
+            gdtSignals.Add(new Signal() { TypeName = namesByOrder, Signals = new List<UpperLower>() });
+
+            return gdtSignals;
         }
 
         private NodeInfo SetPlatfomBaseProperties(CommunicationDB.BasePlatformData baseProp,CommunicationUnits configUnit)
