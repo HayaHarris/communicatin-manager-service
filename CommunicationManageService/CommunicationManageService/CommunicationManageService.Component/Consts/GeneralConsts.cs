@@ -8,6 +8,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts
 {
     public class GeneralConsts
     {
+        public const string IsConsulSupport = "IS_CONSUL_SUPPORT";
 
         public const string IsRabbitSupport = "IS_RABBIT_SUPPORT";
         public const string RABBIT_HOST = "RABBIT_HOST";
