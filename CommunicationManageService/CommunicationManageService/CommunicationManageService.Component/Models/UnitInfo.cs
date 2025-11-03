@@ -29,6 +29,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public CommunicationType CommType { get; set; }
         public int Id { get; set; }
         public string UnitName { get; set; }
+        public int ChanBandwidth { get; set; }
         public string IpAddress { get; set; }
         public int EntityId { get; set; }
         public string EntityType { get; set; }
