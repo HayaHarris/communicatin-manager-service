@@ -1,7 +1,9 @@
-﻿using Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers;
+﻿using ConfigurationUtil;
+using Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Utils;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -60,8 +62,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
             services.AddSingleton<IStarLiteHandler>(sp => sp.GetRequiredService<StarliteHandler>());
             services.AddSingleton<ICommunicationHandler>(sp => sp.GetRequiredService<StarliteHandler>());
 
-            services.AddSingleton<IConfitourDataUtil, ConfitourDataUtil>();
-
+            services.AddSingleton<IServiceConfitourDataUtil, ServiceConfitourDataUtil>();
+            services.AddSingleton<IConfitourParameters, ConfitourParameters>();
 
             return services;
         }

@@ -27,9 +27,9 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
 
 
             #region confitour
-            CreateMap<Unit, CommunicationUnits>().ReverseMap();
-            CreateMap<TelemetryValue, MeshTelemetry>().ReverseMap();
-            CreateMap<TelemetryValue, StarliteTelemetry>().ReverseMap();
+            CreateMap<Communicationunit, CommunicationUnits>().ReverseMap();
+            CreateMap<Mainvalue, MeshTelemetry>().ReverseMap();
+            CreateMap<Telemetry, StarliteTelemetry>().ReverseMap();
             #endregion
 
         }
