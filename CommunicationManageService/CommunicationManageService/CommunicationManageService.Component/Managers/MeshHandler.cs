@@ -24,10 +24,10 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         private readonly ILogger<MeshHandler> _logger;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
-        IConfitourDataUtil _ConfitourData;
+        IServiceConfitourDataUtil _ConfitourData;
 
         private IList<NodeInfo> meshUnits;
-        public MeshHandler(ILogger<MeshHandler> logger, IConfiguration config, IMapper mapper, IConfitourDataUtil confitourData)
+        public MeshHandler(ILogger<MeshHandler> logger, IConfiguration config, IMapper mapper, IServiceConfitourDataUtil confitourData)
         {
             _logger = logger;
             _configuration = config;

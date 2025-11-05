@@ -19,6 +19,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts
         public const string ProviderQueryIntervalMs = "Base:ProviderQueryIntervalMs";
 
         public const string CONFITOUR_URL = "CONFITOUR_URL";
+        public const string ServicePath = "SERVICE_PATH";
         public const string CONFITOUR_COMMUNICATION_PATH = "CONFITOUR_COMMUNICATION_PATH";
 
         public const string MeshCommunicationType = "MESH_COMMUNICATION_TYPE";

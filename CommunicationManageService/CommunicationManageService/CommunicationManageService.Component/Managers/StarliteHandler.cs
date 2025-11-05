@@ -18,14 +18,14 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         private readonly ILogger<StarliteHandler> _logger;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
-        IConfitourDataUtil _confitourData;
+        IServiceConfitourDataUtil _confitourData;
 
         private IList<NodeInfo> starliteUnits;
 
         public StarliteHandler(ILogger<StarliteHandler> logger,
             IMapper mapper,
             IConfiguration configuration,
-            IConfitourDataUtil confitourData
+            IServiceConfitourDataUtil confitourData
             )
         {
             _logger = logger;
