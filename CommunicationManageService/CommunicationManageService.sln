@@ -9,8 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.UnitTests", "CommunicationManageService\CommunicationManageService.UnitTests\CommunicationManageService.UnitTests.csproj", "{9A4DF7AA-6738-4557-97AF-B149F2AA6600}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigurationUtil", "..\..\configurationutil\ConfigurationUtil\ConfigurationUtil\ConfigurationUtil.csproj", "{D62E9602-1B8C-3F0A-5C57-B88520674175}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.Ext", "CommunicationManageService\CommunicationManageService.Ext\CommunicationManageService.Ext.csproj", "{E656410A-6249-E93A-7ABB-EB18431ED397}"
 EndProject
 Global
@@ -45,14 +43,6 @@ Global
 		{9A4DF7AA-6738-4557-97AF-B149F2AA6600}.Release|Any CPU.Build.0 = Release|Any CPU
 		{9A4DF7AA-6738-4557-97AF-B149F2AA6600}.Release|x64.ActiveCfg = Release|x64
 		{9A4DF7AA-6738-4557-97AF-B149F2AA6600}.Release|x64.Build.0 = Release|x64
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Debug|x64.ActiveCfg = Debug|x64
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Debug|x64.Build.0 = Debug|x64
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Release|x64.ActiveCfg = Release|x64
-		{D62E9602-1B8C-3F0A-5C57-B88520674175}.Release|x64.Build.0 = Release|x64
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Debug|x64.ActiveCfg = Debug|x64
