@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <RootNamespace>Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component</RootNamespace>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutputPath>../BIN</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\**" />
+    <Compile Remove="DB\**" />
+    <Compile Remove="Models\Exceptions\**" />
+    <EmbeddedResource Remove="Controllers\**" />
+    <EmbeddedResource Remove="DB\**" />
+    <EmbeddedResource Remove="Models\Exceptions\**" />
+    <None Remove="Controllers\**" />
+    <None Remove="DB\**" />
+    <None Remove="Models\Exceptions\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="C4iIcd" Version="7.4.2" />
+    <PackageReference Include="MilpNG.Reports.Net.Utils" Version="1.0.3-Alpha" />
+    <PackageReference Include="MongoDBGateway" Version="4.1.0" />
+    <PackageReference Include="RoboticsRabbitMQGateway" Version="2.1.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="6.1.0" />
+    <PackageReference Include="Serilog.Sinks.Elasticsearch" Version="8.4.1" />
+    <PackageReference Include="DDS.NetCoreCommGateway" Version="2.0.1" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <None Update="DDS\USER_QOS_PROFILES.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="rti_license.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Folder Include="Managers\Interfaces\" />
+    <Folder Include="Models\Data\" />
+  </ItemGroup>
+
+</Project>
