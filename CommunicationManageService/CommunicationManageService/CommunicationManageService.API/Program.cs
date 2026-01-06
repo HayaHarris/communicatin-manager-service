@@ -29,9 +29,6 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
-    builder.Services.AddScoped<IPingService, PingService>();
-    builder.Services.AddSingleton<IInitializer, CommTypeDistributor>();
-
     var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
     Log.Logger = new LoggerConfiguration().
         ReadFrom.Configuration(builder.Configuration).
@@ -47,6 +44,9 @@ try
     builder.Host.UseSerilog(logger);
 
     // Add services to the container.
+
+    builder.Services.AddSingleton<IPingService, PingService>();
+    builder.Services.AddSingleton<IInitializer, CommTypeDistributor>();
 
     builder.Services.AddControllers();
     builder.Services.AddConfig(builder.Configuration);
