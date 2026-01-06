@@ -90,7 +90,7 @@ try
 }
 catch (Exception ex)
 {
-    Log.Fatal(ex, "Host terminated unexpectedly on startup");
+    Log.Fatal(ex, $"Host terminated unexpectedly on startup. Details: {ex.Message}");
     throw new Exception("Host terminated unexpectedly on startup");
 }
 finally
