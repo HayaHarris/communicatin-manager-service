@@ -53,6 +53,7 @@
 
   <ItemGroup>
 	  <ProjectReference Include="..\CommunicationManageService.Component\CommunicationManageService.Component.csproj" />
+	  <ProjectReference Include="..\CommunicationManageService.Ext\CommunicationManageService.Ext.csproj" />
   </ItemGroup>
 
   <ItemGroup>

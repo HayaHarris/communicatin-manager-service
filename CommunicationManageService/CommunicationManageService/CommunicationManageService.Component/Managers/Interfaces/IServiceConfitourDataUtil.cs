@@ -10,7 +10,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 {
     public interface IServiceConfitourDataUtil: IConfitourConfigData
     {
-        IList<CommunicationUnits> ConfitourUnits { get; }
+        IList<CommunicationUnit> ConfitourUnits { get; }
 
     }
 }

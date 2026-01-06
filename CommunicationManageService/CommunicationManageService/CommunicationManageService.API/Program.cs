@@ -3,6 +3,7 @@ using Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers;
 using Elta.Software.Rob.Backend.CommunicationManageService.API.Middleware;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
+using Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Interfaces;
 using HealthChecks.UI.Client;
 using log4net;
 using log4net.Config;
@@ -22,10 +23,15 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Managers;
 
 try
 {
     var builder = WebApplication.CreateBuilder(args);
+
+    builder.Services.AddScoped<IPingService, PingService>();
+    builder.Services.AddSingleton<IInitializer, CommTypeDistributor>();
+
     var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
     Log.Logger = new LoggerConfiguration().
         ReadFrom.Configuration(builder.Configuration).

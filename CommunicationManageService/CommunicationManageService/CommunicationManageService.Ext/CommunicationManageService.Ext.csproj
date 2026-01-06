@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="C4iIcd" Version="7.4.2" />
+    <PackageReference Include="C4iIcd" Version="7.4.3" />
     <PackageReference Include="MilpNG.Reports.Net.Utils" Version="1.0.3-Alpha" />
     <PackageReference Include="MongoDBGateway" Version="4.1.0" />
     <PackageReference Include="RoboticsRabbitMQGateway" Version="2.1.0" />
@@ -42,8 +42,11 @@
   </ItemGroup>
 	
   <ItemGroup>
-    <Folder Include="Managers\Interfaces\" />
     <Folder Include="Models\Data\" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <ProjectReference Include="..\CommunicationManageService.Component\CommunicationManageService.Component.csproj" />
   </ItemGroup>
 
 </Project>
