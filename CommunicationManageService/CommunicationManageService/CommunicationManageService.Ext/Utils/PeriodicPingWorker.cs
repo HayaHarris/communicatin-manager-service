@@ -1,4 +1,5 @@
-﻿using Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Interfaces;
+﻿using Elta.Software.Rob.Backend.CommunicationManageService.Component.Models;
+using Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Interfaces;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System;
@@ -17,20 +18,20 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Uti
     {
         private readonly ILogger<PeriodicPingWorker> _log;
         private readonly IPingService _pingService;
-        private readonly IEnumerable<string> _addresses;
+        private readonly IEnumerable<CommunicationUnit> _units;
         private readonly int _intervalSeconds;
         private readonly int _pingTimeoutMs;
 
         public PeriodicPingWorker(
             ILogger<PeriodicPingWorker> log,
             IPingService pingService,
-            IEnumerable<string> addresses,
+            IEnumerable<CommunicationUnit> units,
             int intervalSeconds = 30,   // default: run every 30 s
             int pingTimeoutMs = 1000)   // default ping timeout
         {
             _log = log;
             _pingService = pingService;
-            _addresses = addresses;
+            _units = units;
             _intervalSeconds = intervalSeconds;
             _pingTimeoutMs = pingTimeoutMs;
         }
@@ -43,7 +44,7 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Uti
             {
                 try
                 {
-                    var result = await _pingService.PingAsync(_addresses, _pingTimeoutMs);
+                    var result = await _pingService.PingAsync(_units, _pingTimeoutMs);
                     foreach (var kvp in result)
                     {
                         _log.LogInformation("Ping {Address} → {Status}", kvp.Key,

@@ -49,7 +49,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             {
                 commMsg?.Data.GDTUnits?.ToList().ForEach(unit =>
                 {
-                    var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == unit.Base.PlatformID && c.UnitType == _configuration[GeneralConsts.GDTCommunicationType]);
+                    var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == unit.Base.PlatformID && c.UnitType.ToString() == _configuration[GeneralConsts.GDTCommunicationType]);
 
                     NodeInfo nodeInfo = SetPlatformBaseProperties(unit.Base, configUnit);
                     nodeInfo.CommType = CommunicationType.Starlite_GDT;
@@ -81,7 +81,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
             unit.LinkParametersStructure?.ToList().ForEach(adtUnit =>
             {
-                var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == adtUnit.Base.PlatformID && c.UnitType == _configuration[GeneralConsts.ADTCommunicationType]);
+                var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == adtUnit.Base.PlatformID && c.UnitType.ToString() == _configuration[GeneralConsts.ADTCommunicationType]);
 
                 NodeInfo nodeInfo = SetPlatformBaseProperties(adtUnit.Base, configUnit);
                 nodeInfo.CommType = CommunicationType.Starlite_ADT;
