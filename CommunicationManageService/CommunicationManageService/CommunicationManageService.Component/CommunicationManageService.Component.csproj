@@ -30,7 +30,6 @@
     <PackageReference Include="MongoDBGateway" Version="4.1.0" />
     <PackageReference Include="RoboticsRabbitMQGateway" Version="2.1.0" />
     <PackageReference Include="Serilog.AspNetCore" Version="6.1.0" />
-    <PackageReference Include="Serilog.Sinks.Elasticsearch" Version="8.4.1" />
     <PackageReference Include="DDS.NetCoreCommGateway" Version="1.0.2" />
   </ItemGroup>
 	
@@ -48,7 +47,7 @@
   </ItemGroup>
 	
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\configurationutil\ConfigurationUtil\ConfigurationUtil\ConfigurationUtil.csproj" />
+    <ProjectReference Include="D:\tMP\configurationutil\ConfigurationUtil\ConfigurationUtil\ConfigurationUtil.csproj" />
   </ItemGroup>
 
 </Project>

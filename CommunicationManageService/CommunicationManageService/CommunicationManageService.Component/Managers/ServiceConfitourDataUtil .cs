@@ -1,14 +1,12 @@
 ﻿using AutoMapper;
 using ConfigurationUtil;
 using DDS.NetCoreCommGateway;
-using DnsClient.Internal;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Models;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Utils;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;

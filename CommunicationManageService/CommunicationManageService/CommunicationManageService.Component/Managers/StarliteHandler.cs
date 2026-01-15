@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Elasticsearch.Net;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;

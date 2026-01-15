@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.Ext", "CommunicationManageService\CommunicationManageService.Ext\CommunicationManageService.Ext.csproj", "{E656410A-6249-E93A-7ABB-EB18431ED397}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigurationUtil", "D:\tMP\configurationutil\ConfigurationUtil\ConfigurationUtil\ConfigurationUtil.csproj", "{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,14 @@ Global
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Release|x64.ActiveCfg = Release|x64
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Release|x64.Build.0 = Release|x64
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|x64.ActiveCfg = Debug|x64
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|x64.Build.0 = Debug|x64
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|x64.ActiveCfg = Release|x64
+		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

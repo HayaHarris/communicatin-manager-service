@@ -100,7 +100,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public string? EntityType { get; set; }
 
         [JsonPropertyName("GroupID")]
-        public string GroupID { get; set; } = string.Empty;
+        public int GroupID { get; set; }
     }
 
 }

@@ -7,6 +7,7 @@ using Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Interfa
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using RoboticsRabbitMQGateway;
+using Rti.Types.Dynamic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,7 +27,7 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
         private readonly int _pingTimeoutMs;
         private Timer? _timer;                     // fires every X seconds
         private readonly CancellationTokenSource _cts = new();
-
+        private int _isRunning = 0;
         IServiceConfitourDataUtil _ConfitourData;
 
         // --------------------------------------------------------------
@@ -49,8 +50,14 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
 
             // Example: a simple comma‑separated list in appsettings.json
 
-            _communicationUnits = GetCommunicationUnits().ToDictionary(u=> u.UnitIp, u=> u);
             _ConfitourData = confitourData;
+
+            _communicationUnits = GetCommunicationUnits().ToDictionary(u=> u.UnitIp, u=> u);
+
+            if (_communicationUnits.Values.Count == 0)
+            {
+                _log.LogWarning($"Communication units list count is equal to 0.");
+            }
         }
 
         private IEnumerable<CommunicationUnit> GetCommunicationUnits()
@@ -82,34 +89,35 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
         private async Task RunPingAsync()
         {
             // Guard against overlapping executions (timer may fire again while a run is still in progress)
-            if (Monitor.TryEnter(this))
-            {
-                try
-                {
-                    var result = await _pingService.PingAsync(_communicationUnits.Values, _pingTimeoutMs);
-
-                    DistributeCommTypesMsg(result);
-
-                    foreach (var kvp in result)
-                    {
-                        _log.LogDebug("Ping {Address} → {Status}",
-                                            kvp.Key,
-                                            kvp.Value ? "Success" : "Failed");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    _log.LogError(ex, "Unexpected error while executing periodic ping");
-                }
-                finally
-                {
-                    Monitor.Exit(this);
-                }
-            }
-            else
+            if (Interlocked.Exchange(ref _isRunning, 1) == 1)
             {
                 _log.LogWarning("Previous ping cycle still running – skipping this tick");
+                return;
             }
+
+            try
+            {
+                var result = await _pingService.PingAsync(_communicationUnits.Values, _pingTimeoutMs);
+
+                DistributeCommTypesMsg(result);
+
+                foreach (var kvp in result)
+                {
+                    _log.LogDebug("Ping {Address} → {Status}",
+                        kvp.Key,
+                        kvp.Value ? "Success" : "Failed");
+                }
+            }
+            catch (Exception ex)
+            {
+                _log.LogError(ex, "Unexpected error while executing periodic ping");
+            }
+            finally
+            {
+                // Release the guard – this is the *only* thing we need to do here.
+                Interlocked.Exchange(ref _isRunning, 0);
+            }
+
         }
 
         private void DistributeCommTypesMsg(Dictionary<string, bool> pingsRes)
@@ -127,7 +135,15 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
                 }
             };
 
+            msg.Data.Vehicles[0].VehicleCommUnit.Status = true;
+
+            _log.LogDebug($"Sending 'MsgCommunicationTypes' for units with statuses: {PrintRes(pingsRes)}");
             _rmqSender.DistributeMessage(msg);
+        }
+
+        private string PrintRes(Dictionary<string, bool> pingsRes)
+        {
+            return "(" + string.Join(", ", pingsRes.Select(kv => $"{kv.Key}:{kv.Value.ToString().ToLower()}")) + ")";
         }
 
         private VehicleComm[] GetVehiclesData(Dictionary<string, bool> pingsRes)
@@ -155,22 +171,27 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
 
         private VehicleComm GetVehicleData(CommunicationUnit unit, bool pingOk)
         {
-            return new VehicleComm()
+            var res = new VehicleComm();
             {
-                Identifier = new Identifier()
+                res.Identifier = new Identifier()
                 {
                     ID = Convert.ToUInt16(unit.EntityID),
                     Type = unit.EntityType
-                },
-                VehicleCommUnit = new CommUnit()
+                };
+
+                res.VehicleCommUnit = new CommUnit();
                 {
-                    Type = (CommunicationDB.UnitType)unit.UnitType,
-                    CommType = (CommType)unit.CommunicationType,
-                    Id = unit.UnitId,
-                    Name = unit.UnitName,
-                    Status = pingOk
-                }
+                    Enum.TryParse<CommunicationDB.UnitType>(unit.UnitType, out var unitType);
+
+                    res.VehicleCommUnit.Type = unitType;
+                    res.VehicleCommUnit.CommType = (CommType)unit.CommunicationType;
+                    res.VehicleCommUnit.Id = unit.UnitId;
+                    res.VehicleCommUnit.Name = unit.UnitName;
+                    res.VehicleCommUnit.Status = pingOk;
+                };
             };
+
+            return res;
         }
 
         // --------------------------------------------------------------

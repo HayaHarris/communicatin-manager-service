@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using DnsClient.Internal;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
@@ -11,7 +10,6 @@ using RoboticsRabbitMQGateway;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
