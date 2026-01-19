@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="C4iIcd" Version="7.4.3" />
+    <PackageReference Include="C4iIcd" Version="7.4.7" />
     <PackageReference Include="MilpNG.Reports.Net.Utils" Version="1.0.3-Alpha" />
     <PackageReference Include="MongoDBGateway" Version="4.1.0" />
     <PackageReference Include="RoboticsRabbitMQGateway" Version="2.1.0" />

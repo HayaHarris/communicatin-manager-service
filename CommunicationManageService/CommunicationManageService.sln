@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.33502.453
+# Visual Studio Version 18
+VisualStudioVersion = 18.2.11408.102 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.API", "CommunicationManageService\CommunicationManageService.API\CommunicationManageService.API.csproj", "{7B9C28F7-A255-4801-8ABA-F1B28E0EC59B}"
 EndProject
@@ -10,8 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.UnitTests", "CommunicationManageService\CommunicationManageService.UnitTests\CommunicationManageService.UnitTests.csproj", "{9A4DF7AA-6738-4557-97AF-B149F2AA6600}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationManageService.Ext", "CommunicationManageService\CommunicationManageService.Ext\CommunicationManageService.Ext.csproj", "{E656410A-6249-E93A-7ABB-EB18431ED397}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigurationUtil", "D:\tMP\configurationutil\ConfigurationUtil\ConfigurationUtil\ConfigurationUtil.csproj", "{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -53,14 +51,6 @@ Global
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Release|x64.ActiveCfg = Release|x64
 		{E656410A-6249-E93A-7ABB-EB18431ED397}.Release|x64.Build.0 = Release|x64
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|x64.ActiveCfg = Debug|x64
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Debug|x64.Build.0 = Debug|x64
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|Any CPU.Build.0 = Release|Any CPU
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|x64.ActiveCfg = Release|x64
-		{52D27FD6-0702-7B6A-DDC9-FA9B723A5229}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -11,197 +11,220 @@ using Rti.Types.Dynamic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Managers
 {
-    public class CommTypeDistributor : IInitializer, IDisposable
-    {
-        private static IMilpMsgPublisher _rmqSender;
-        private readonly IPingService _pingService;
-        private readonly ILogger<CommTypeDistributor> _log;
-        private readonly Dictionary<string,CommunicationUnit> _communicationUnits;
-        private readonly int _intervalSeconds;
-        private readonly int _pingTimeoutMs;
-        private Timer? _timer;                     // fires every X seconds
-        private readonly CancellationTokenSource _cts = new();
-        private int _isRunning = 0;
-        IServiceConfitourDataUtil _ConfitourData;
+	public class CommTypeDistributor : IInitializer, IDisposable
+	{
+		// -----------------------------------------------------------------
+		// Dependencies / configuration
+		// -----------------------------------------------------------------
+		private static IMilpMsgPublisher _rmqSender;
+		private readonly IPingService _pingService;
+		private readonly ILogger<CommTypeDistributor> _log;
+		private readonly Dictionary<string, CommunicationUnit> _communicationUnits;
+		private readonly int _intervalSeconds;
+		private readonly int _pingTimeoutMs;
+		private Timer? _timer;
+		private readonly CancellationTokenSource _cts = new();
 
-        // --------------------------------------------------------------
-        // 1️⃣  DI ctor – the host will supply the dependencies
-        // --------------------------------------------------------------
-        public CommTypeDistributor(
-            IPingService pingService,
-            ILogger<CommTypeDistributor> log,
-            IConfiguration config,
-            IServiceConfitourDataUtil confitourData,
-            IMilpMsgPublisher rmqSender)               // for interval / address list
-        {
-            _pingService = pingService;
-            _log = log;
-            _rmqSender = rmqSender;
+		// async‑friendly guard – only one ping cycle may run at a time
+		private readonly SemaphoreSlim _runGuard = new SemaphoreSlim(1, 1);
 
-            // ---- read settings (you can also bind a POCO) ----------------
-            _intervalSeconds = config.GetValue<int>("CommunicationTypeDistribution:Ping:IntervalSeconds", 30);
-            _pingTimeoutMs   = config.GetValue<int>("CommunicationTypeDistribution:Ping:TimeoutMs", 1000);
+		private IServiceConfitourDataUtil _confitourData;
 
-            // Example: a simple comma‑separated list in appsettings.json
+		// -----------------------------------------------------------------
+		// 1️⃣  Constructor – DI supplies the dependencies
+		// -----------------------------------------------------------------
+		public CommTypeDistributor(
+			IPingService pingService,
+			ILogger<CommTypeDistributor> log,
+			IConfiguration config,
+			IServiceConfitourDataUtil confitourData,
+			IMilpMsgPublisher rmqSender)               // for interval / address list
+		{
+			_pingService = pingService;
+			_log = log;
+			_rmqSender = rmqSender;
 
-            _ConfitourData = confitourData;
+			// ---- read settings (you can also bind a POCO) ----------------
+			_intervalSeconds = config.GetValue<int>("CommunicationTypeDistribution:Ping:IntervalSeconds", 30);
+			_pingTimeoutMs = config.GetValue<int>("CommunicationTypeDistribution:Ping:TimeoutMs", 1000);
 
-            _communicationUnits = GetCommunicationUnits().ToDictionary(u=> u.UnitIp, u=> u);
+			_confitourData = confitourData;
 
-            if (_communicationUnits.Values.Count == 0)
-            {
-                _log.LogWarning($"Communication units list count is equal to 0.");
-            }
-        }
+			_communicationUnits = GetCommunicationUnits()
+				.ToDictionary(u => u.UnitIp, u => u);
 
-        private IEnumerable<CommunicationUnit> GetCommunicationUnits()
-        {
-            var communicationUnits = _ConfitourData?.ConfitourUnits;
+			if (_communicationUnits.Count == 0)
+				_log.LogWarning("Communication units list count is equal to 0.");
+		}
 
-            return communicationUnits ?? new List<CommunicationUnit>();
-        }
+		private IEnumerable<CommunicationUnit> GetCommunicationUnits()
+		{
+			var communicationUnits = _confitourData?.ConfitourUnits;
+			return communicationUnits ?? new List<CommunicationUnit>();
+		}
 
-        // --------------------------------------------------------------
-        // 2️⃣  IInitializer implementation – called once at startup
-        // --------------------------------------------------------------
-        public void Init()
-        {
-            _log.LogInformation("CommTypeDistributor.Init – starting periodic ping (every {Sec}s)",
-                                _intervalSeconds);
+		// -----------------------------------------------------------------
+		// 2️⃣  IInitializer implementation – called once at startup
+		// -----------------------------------------------------------------
+		public void Init()
+		{
+			_log.LogInformation(
+				"CommTypeDistributor.Init – starting periodic ping (every {Sec}s)",
+				_intervalSeconds);
 
-            // The timer callback must be async‑friendly; we wrap it in Task.Run
-            _timer = new Timer(
-                async _ => await RunPingAsync(),
-                null,
-                TimeSpan.Zero,                     // first run immediately
-                TimeSpan.FromSeconds(_intervalSeconds));
-        }
+			// The timer callback must be async‑friendly; we wrap it in Task.Run
+			_timer = new Timer(
+				async _ => await RunPingAsync(),
+				null,
+				TimeSpan.Zero,                     // first run immediately
+				TimeSpan.FromSeconds(_intervalSeconds));
+		}
 
-        // --------------------------------------------------------------
-        // 3️⃣  Core ping logic (runs on the timer thread)
-        // --------------------------------------------------------------
-        private async Task RunPingAsync()
-        {
-            // Guard against overlapping executions (timer may fire again while a run is still in progress)
-            if (Interlocked.Exchange(ref _isRunning, 1) == 1)
-            {
-                _log.LogWarning("Previous ping cycle still running – skipping this tick");
-                return;
-            }
+		// -----------------------------------------------------------------
+		// 3️⃣  Core ping logic (runs on the timer thread)
+		// -----------------------------------------------------------------
+		private async Task RunPingAsync()
+		{
+			// Try to acquire the guard without waiting.
+			// If another cycle is still running we simply skip this tick.
+			if (!await _runGuard.WaitAsync(0))
+			{
+				_log.LogWarning("Previous ping cycle still running – skipping this tick");
+				return;
+			}
 
-            try
-            {
-                var result = await _pingService.PingAsync(_communicationUnits.Values, _pingTimeoutMs);
+			try
+			{
+				var result = await _pingService.PingAsync(
+					_communicationUnits.Values,
+					_pingTimeoutMs);
 
-                DistributeCommTypesMsg(result);
+				DistributeCommTypesMsg(result);
 
-                foreach (var kvp in result)
-                {
-                    _log.LogDebug("Ping {Address} → {Status}",
-                        kvp.Key,
-                        kvp.Value ? "Success" : "Failed");
-                }
-            }
-            catch (Exception ex)
-            {
-                _log.LogError(ex, "Unexpected error while executing periodic ping");
-            }
-            finally
-            {
-                // Release the guard – this is the *only* thing we need to do here.
-                Interlocked.Exchange(ref _isRunning, 0);
-            }
+				foreach (var kvp in result)
+				{
+					_log.LogDebug(
+						"Ping {Address} → {Status}",
+						kvp.Key,
+						kvp.Value ? "Success" : "Failed");
+				}
+			}
+			catch (Exception ex)
+			{
+				_log.LogError(ex, "Unexpected error while executing periodic ping");
+			}
+			finally
+			{
+				// Always release the guard, even when an exception occurs.
+				_runGuard.Release();
+			}
+		}
 
-        }
+		// -----------------------------------------------------------------
+		// 4️⃣  Message distribution
+		// -----------------------------------------------------------------
+		private void DistributeCommTypesMsg(Dictionary<string, bool> pingsRes)
+		{
+			// Build the vehicle list once
+			var vehicleList = GetVehiclesData(pingsRes);
 
-        private void DistributeCommTypesMsg(Dictionary<string, bool> pingsRes)
-        {
-            var msg = new MsgCommunicationTypes()
-            {
-                Header = new Header()
-                {
-                    Src = new Identifier() {}
-                },
-                Data = new CommTypeInfo()
-                {
-                    len = pingsRes.Count,
-                    Vehicles = GetVehiclesData(pingsRes)
-                }
-            };
+			var msg = new MsgCommunicationTypes
+			{
+				Header = new Header { Src = new Identifier() },
+				Data = new CommTypeInfo
+				{
+					len = vehicleList.Length,
+					Vehicles = vehicleList
+				}
+			};
 
-            msg.Data.Vehicles[0].VehicleCommUnit.Status = true;
+			msg.Data.Vehicles[0].VehicleCommUnit[0].Status = true;
 
-            _log.LogDebug($"Sending 'MsgCommunicationTypes' for units with statuses: {PrintRes(pingsRes)}");
-            _rmqSender.DistributeMessage(msg);
-        }
+			_rmqSender.DistributeMessage(msg, MsgCategory.communication.ToString());
+		}
 
-        private string PrintRes(Dictionary<string, bool> pingsRes)
-        {
-            return "(" + string.Join(", ", pingsRes.Select(kv => $"{kv.Key}:{kv.Value.ToString().ToLower()}")) + ")";
-        }
+		// -----------------------------------------------------------------
+		// 5️⃣  Build the VehicleComm[] array (VehicleCommUnit is an array)
+		// -----------------------------------------------------------------
+		private VehicleComm[] GetVehiclesData(Dictionary<string, bool> pingsRes)
+		{
+			// Group communication units by the vehicle they belong to.
+			// The grouping key is the vehicle identifier (EntityID + EntityType).
+			var groups = new Dictionary<(ushort Id, string Type), List<CommunicationUnit>>();
 
-        private VehicleComm[] GetVehiclesData(Dictionary<string, bool> pingsRes)
-        {
-            // Use a list while we build the result – it lets us skip missing units
-            var result = new List<VehicleComm>(pingsRes.Count);
+			foreach (var kvp in pingsRes)
+			{
+				if (_communicationUnits.TryGetValue(kvp.Key, out var unit))
+				{
+					var key = ((ushort)Convert.ToUInt16(unit.EntityID), unit.EntityType);
+					if (!groups.TryGetValue(key, out var list))
+					{
+						list = new List<CommunicationUnit>();
+						groups[key] = list;
+					}
+					list.Add(unit);
+				}
+			}
 
-            foreach (var kvp in pingsRes)
-            {
-                string unitKey = kvp.Key;          // the key that identifies the unit
-                bool pingOk = kvp.Value;        // you can use this flag if you need it later
+			var vehicles = new List<VehicleComm>(groups.Count);
 
-                // Try to obtain the full communication‑unit object.
-                // Adjust the type of _communicationUnits as needed (e.g., Dictionary<string, CommUnit>).
-                if (_communicationUnits.TryGetValue(unitKey, out var unit))
-                {
-                    // Assuming GetVehicleData now accepts the unit and returns a VehicleComm.
-                    VehicleComm vc = GetVehicleData(unit, pingOk);
-                    result.Add(vc);
-                }
-            }
+			foreach (var grp in groups)
+			{
+				var vehicleId = grp.Key.Id;
+				var vehicleType = grp.Key.Type;
+				var units = grp.Value;
 
-            return result.ToArray();
-        }
+				// Build the array of CommUnit objects for this vehicle.
+				var commUnits = units
+					.Select(u => BuildCommUnit(u, pingsRes[u.UnitIp]))
+					.ToArray();
 
-        private VehicleComm GetVehicleData(CommunicationUnit unit, bool pingOk)
-        {
-            var res = new VehicleComm();
-            {
-                res.Identifier = new Identifier()
-                {
-                    ID = Convert.ToUInt16(unit.EntityID),
-                    Type = unit.EntityType
-                };
+				var vc = new VehicleComm
+				{
+					Identifier = new Identifier
+					{
+						ID = vehicleId,
+						Type = vehicleType
+					},
+					VehicleCommUnit = commUnits,
+					len = commUnits.Length
+				};
 
-                res.VehicleCommUnit = new CommUnit();
-                {
-                    Enum.TryParse<CommunicationDB.UnitType>(unit.UnitType, out var unitType);
+				vehicles.Add(vc);
+			}
 
-                    res.VehicleCommUnit.Type = unitType;
-                    res.VehicleCommUnit.CommType = (CommType)unit.CommunicationType;
-                    res.VehicleCommUnit.Id = unit.UnitId;
-                    res.VehicleCommUnit.Name = unit.UnitName;
-                    res.VehicleCommUnit.Status = pingOk;
-                };
-            };
+			return vehicles.ToArray();
+		}
 
-            return res;
-        }
+		// Helper that creates a single CommUnit from a CommunicationUnit.
+		private static CommUnit BuildCommUnit(CommunicationUnit unit, bool pingOk)
+		{
+			Enum.TryParse<CommunicationDB.UnitType>(unit.UnitType, out var unitType);
 
-        // --------------------------------------------------------------
-        // 4️⃣  Clean‑up – called when the host shuts down
-        // --------------------------------------------------------------
-        public void Dispose()
-        {
-            _cts.Cancel();
-            _timer?.Dispose();
-            _cts.Dispose();
-        }
-    }
+			return new CommUnit
+			{
+				Type = unitType,
+				CommType = (CommType)unit.CommunicationType,
+				Id = unit.UnitId,
+				Name = unit.UnitName,
+				Status = pingOk
+			};
+		}
+
+		// -----------------------------------------------------------------
+		// 6️⃣  Clean‑up – called when the host shuts down
+		// -----------------------------------------------------------------
+		public void Dispose()
+		{
+			_cts.Cancel();
+			_timer?.Dispose();
+			_cts.Dispose();
+			_runGuard.Dispose();
+		}
+	}
 }

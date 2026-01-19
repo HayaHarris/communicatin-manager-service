@@ -45,9 +45,5 @@
   <ItemGroup>
     <Folder Include="Models\Data\" />
   </ItemGroup>
-	
-  <ItemGroup>
-    <ProjectReference Include="D:\tMP\configurationutil\ConfigurationUtil\ConfigurationUtil\ConfigurationUtil.csproj" />
-  </ItemGroup>
 
 </Project>
