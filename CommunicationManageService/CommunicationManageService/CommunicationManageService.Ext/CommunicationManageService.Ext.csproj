@@ -13,13 +13,10 @@
   <ItemGroup>
     <Compile Remove="Controllers\**" />
     <Compile Remove="DB\**" />
-    <Compile Remove="Models\Exceptions\**" />
     <EmbeddedResource Remove="Controllers\**" />
     <EmbeddedResource Remove="DB\**" />
-    <EmbeddedResource Remove="Models\Exceptions\**" />
     <None Remove="Controllers\**" />
     <None Remove="DB\**" />
-    <None Remove="Models\Exceptions\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,16 +30,9 @@
   </ItemGroup>
 	
   <ItemGroup>
-    <None Update="DDS\USER_QOS_PROFILES.xml">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="rti_license.dat">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-	
-  <ItemGroup>
-    <Folder Include="Models\Data\" />
   </ItemGroup>
 	
   <ItemGroup>
