@@ -78,7 +78,6 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public string UnitName { get; set; }
         public string EntityID { get; set; }
         public string EntityType { get; set; }
-        public int GroupId { get; set; }
         public string GroupID { get; set; }
         public int RemotePlatformID { get; set; }
     }
