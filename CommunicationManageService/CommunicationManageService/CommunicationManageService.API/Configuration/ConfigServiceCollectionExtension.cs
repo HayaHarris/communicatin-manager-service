@@ -38,7 +38,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
                 });
             });
 
-            DdsInitializer.PreInit(services);
+            //DdsInitializer.PreInit(services);
 
 
             var isRabbitSupport = _config.GetValue<bool>(GeneralConsts.IsRabbitSupport, true);

@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
 {
-    public class Rootobject
+    public class RootObject
     {
-        public Communicationunit[] CommunicationUnits { get; set; }
+        public ConfCommunicationUnit[] CommunicationUnits { get; set; }
         public C_Mesh Mesh { get; set; }
         public Starlite Starlite { get; set; }
     }
@@ -70,16 +71,36 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public bool Visibility { get; set; }
     }
 
-    public class Communicationunit
+    public class ConfCommunicationUnit
     {
+        [JsonPropertyName("UnitId")]
         public int UnitId { get; set; }
-        public string UnitType { get; set; }
-        public string UnitIp { get; set; }
-        public string UnitName { get; set; }
-        public string EntityID { get; set; }
-        public string EntityType { get; set; }
-        public string GroupID { get; set; }
-        public int RemotePlatformID { get; set; }
+
+        [JsonPropertyName("CommunicationType")]
+        public int CommunicationType { get; set; }
+
+        [JsonPropertyName("UnitType")]
+        public string UnitType { get; set; } = string.Empty;
+
+        [JsonPropertyName("UnitIp")]
+        public string UnitIp { get; set; } = string.Empty;
+
+        [JsonPropertyName("UnitName")]
+        public string UnitName { get; set; } = string.Empty;
+
+        [JsonPropertyName("EntityID")]
+        public string EntityID { get; set; } = string.Empty;
+
+        // Optional – may be missing in some objects
+        [JsonPropertyName("RemotePlatformID")]
+        public int? RemotePlatformID { get; set; }
+
+        // Optional – may be empty or missing
+        [JsonPropertyName("EntityType")]
+        public string? EntityType { get; set; }
+
+        [JsonPropertyName("GroupID")]
+        public int GroupID { get; set; }
     }
 
 }

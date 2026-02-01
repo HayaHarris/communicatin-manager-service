@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers
 {

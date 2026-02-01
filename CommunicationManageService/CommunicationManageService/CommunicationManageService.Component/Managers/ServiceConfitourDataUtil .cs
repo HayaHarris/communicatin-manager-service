@@ -1,14 +1,12 @@
 ﻿using AutoMapper;
 using ConfigurationUtil;
 using DDS.NetCoreCommGateway;
-using DnsClient.Internal;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Models;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Utils;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +16,7 @@ using System.Threading.Tasks;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers
 {
-    public class ServiceConfitourDataUtil : ConfitourDataUtil,IServiceConfitourDataUtil
+    public class ServiceConfitourDataUtil : ConfitourDataUtil, IServiceConfitourDataUtil
     {
         private IConfiguration _configuration;
         private ILogger<ServiceConfitourDataUtil> _logger;
@@ -27,8 +25,8 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
         private ConfitourParameters _resorcesConfitourParameters;
         private WebClient _webClient;
 
-        public IList<CommunicationUnits> ConfitourUnits { get; private set; }
-        private Rootobject _configData { get; set; }
+        public IList<CommunicationUnit> ConfitourUnits { get; private set; }
+        private RootObject _configData { get; set; }
 
         public ServiceConfitourDataUtil
             (
@@ -50,15 +48,14 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             _resorcesConfitourParameters = (ConfitourParameters)_confitourParameters;
             _webClient = wc;
 
-            _configData = ReadDataFromConfitour<Rootobject>(_webClient, _resorcesConfitourParameters.ConfitourCommunicationPath);
-
+            _configData = ReadDataFromConfitour<RootObject>(_webClient, _resorcesConfitourParameters.ConfitourCommunicationPath);
         }
 
         #region Private Methods
 
         private void LoadConfigFromConfitour()
         {
-            List<CommunicationUnits> nodes = _mapper.Map<List<CommunicationUnits>>(_configData.CommunicationUnits);
+            List<CommunicationUnit> nodes = _mapper.Map<List<CommunicationUnit>>(_configData.CommunicationUnits);
 
             ConfitourUnits = nodes;
         }

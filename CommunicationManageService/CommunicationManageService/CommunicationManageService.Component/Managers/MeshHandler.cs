@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using DnsClient.Internal;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
@@ -11,7 +10,6 @@ using RoboticsRabbitMQGateway;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -57,7 +55,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             meshUnits?.ToList().ForEach(node =>
             {
                 node.CommType = CommunicationType.Mesh;
-                var configUnit = _ConfitourData.ConfitourUnits.First(c => c.UnitIp == node.IpAddress && c.UnitType == _configuration[GeneralConsts.MeshCommunicationType]);
+                var configUnit = _ConfitourData.ConfitourUnits.First(c => c.UnitIp == node.IpAddress && c.UnitType.ToString() == _configuration[GeneralConsts.MeshCommunicationType]);
                 var meshNode = commMsg?.Data.Nodes?.Where(n => n.IpAddress == node.IpAddress).FirstOrDefault();
 
                 node.EntityId = configUnit.EntityID;

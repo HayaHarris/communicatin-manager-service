@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 
 namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Initailizers
 {

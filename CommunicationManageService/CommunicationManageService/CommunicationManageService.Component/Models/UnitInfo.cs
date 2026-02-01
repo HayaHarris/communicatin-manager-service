@@ -33,7 +33,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Models
         public string IpAddress { get; set; }
         public int EntityId { get; set; }
         public string EntityType { get; set; }
-        public int RemotePlatformID { get; set; }
+        public int? RemotePlatformID { get; set; }
         public bool IsValid { get; set; }
         public PositionGPS Position { get; set; }
         public List<UnitTelemetry> Telemetries { get; set; }

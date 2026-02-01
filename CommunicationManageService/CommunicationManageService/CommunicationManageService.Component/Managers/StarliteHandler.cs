@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Elasticsearch.Net;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Enums;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
@@ -49,9 +48,9 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             {
                 commMsg?.Data.GDTUnits?.ToList().ForEach(unit =>
                 {
-                    var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == unit.Base.PlatformID && c.UnitType == _configuration[GeneralConsts.GDTCommunicationType]);
+                    var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == unit.Base.PlatformID && c.UnitType.ToString() == _configuration[GeneralConsts.GDTCommunicationType]);
 
-                    NodeInfo nodeInfo = SetPlatfomBaseProperties(unit.Base, configUnit);
+                    NodeInfo nodeInfo = SetPlatformBaseProperties(unit.Base, configUnit);
                     nodeInfo.CommType = CommunicationType.Starlite_GDT;
                     nodeInfo.OptimalPath = new List<int>() { unit.Base.PlatformID, unit.Base.PlatformID };
 
@@ -81,9 +80,9 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
 
             unit.LinkParametersStructure?.ToList().ForEach(adtUnit =>
             {
-                var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == adtUnit.Base.PlatformID && c.UnitType == _configuration[GeneralConsts.ADTCommunicationType]);
+                var configUnit = _confitourData.ConfitourUnits.First(c => c.UnitId == adtUnit.Base.PlatformID && c.UnitType.ToString() == _configuration[GeneralConsts.ADTCommunicationType]);
 
-                NodeInfo nodeInfo = SetPlatfomBaseProperties(adtUnit.Base, configUnit);
+                NodeInfo nodeInfo = SetPlatformBaseProperties(adtUnit.Base, configUnit);
                 nodeInfo.CommType = CommunicationType.Starlite_ADT;
                 nodeInfo.OptimalPath = new List<int>() { adtUnit.Base.PlatformID, unit.Base.PlatformID };
                 nodeInfo.PathQuality = adtUnit.LinkQualityAnt;
@@ -116,7 +115,7 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.Component.Manager
             return gdtSignals;
         }
 
-        private NodeInfo SetPlatfomBaseProperties(CommunicationDB.BasePlatformData baseProp,CommunicationUnits configUnit)
+        private NodeInfo SetPlatformBaseProperties(CommunicationDB.BasePlatformData baseProp,CommunicationUnit configUnit)
         {
 
             NodeInfo nodeInfo = new NodeInfo();
