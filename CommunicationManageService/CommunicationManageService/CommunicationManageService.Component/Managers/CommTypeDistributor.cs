@@ -143,7 +143,7 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
 				}
 			};
 
-			msg.Data.Vehicles[0].VehicleCommUnit[0].Status = true;
+			//msg.Data.Vehicles[0].VehicleCommUnit[0].Status = true;
 
 			_rmqSender.DistributeMessage(msg, MsgCategory.communication.ToString());
 		}
