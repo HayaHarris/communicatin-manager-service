@@ -204,11 +204,11 @@ namespace Elta.Software.Rob.Backend.RoboticsInfrastructureProject1.Component.Man
 		// Helper that creates a single CommUnit from a CommunicationUnit.
 		private static CommUnit BuildCommUnit(CommunicationUnit unit, bool pingOk)
 		{
-			Enum.TryParse<CommunicationDB.UnitType>(unit.UnitType, out var unitType);
+			//Enum.TryParse<CommunicationDB.UnitType>(unit.UnitType, out var unitType);
 
 			return new CommUnit
 			{
-				Type = unitType,
+				Type = unit.UnitType,
 				CommType = (CommType)unit.CommunicationType,
 				Id = unit.UnitId,
 				Name = unit.UnitName,
