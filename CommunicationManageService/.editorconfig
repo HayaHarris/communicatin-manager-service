@@ -1,35 +1,50 @@
 root = true
 
-[*]
-charset = utf-8
-end_of_line = crlf
-insert_final_newline = true
-trim_trailing_whitespace = true
+[*.cs]
 
-[*.{cs,cshtml,razor}]
+########################################
+# Formatting
+########################################
 indent_style = space
 indent_size = 4
-charset = utf-8-bom
 
-[*.cs]
-# C# formatting and style defaults for this repository
-dotnet_sort_system_directives_first = true
-csharp_new_line_before_open_brace = all
-csharp_style_var_for_built_in_types = false:suggestion
-csharp_style_var_when_type_is_apparent = false:suggestion
-csharp_style_var_elsewhere = false:suggestion
-csharp_prefer_braces = true:warning
+########################################
+# C# code style
+########################################
+dotnet_style_require_accessibility_modifiers = always:error
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
 
-# Treat generated code as excluded by analyzers
-generated_code = true
+########################################
+# Naming conventions
+########################################
+dotnet_naming_rule.interfaces_should_start_with_i.severity = warning
+dotnet_naming_rule.interfaces_should_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_should_start_with_i.style = prefix_i
 
-[*.{csproj,props,targets}]
-indent_style = space
-indent_size = 2
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.prefix_i.required_prefix = I
 
-# Ignore common generated folders
-[bin/**]
-trim_trailing_whitespace = false
+########################################
+# Async rules
+########################################
+dotnet_diagnostic.CS4014.severity = warning
 
-[obj/**]
-trim_trailing_whitespace = false
+########################################
+# Null safety
+########################################
+dotnet_style_null_propagation = true:warning
+dotnet_style_coalesce_expression = true:warning
+
+########################################
+# Performance & best practices
+########################################
+dotnet_diagnostic.CA1822.severity = suggestion
+dotnet_diagnostic.CA2000.severity = warning
+dotnet_diagnostic.CA2012.severity = warning
+
+########################################
+# Remove unused
+########################################
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0060.severity = warning

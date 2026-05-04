@@ -4,6 +4,7 @@ using Elta.Software.Rob.Backend.CommunicationManageService.Component.Consts;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.Interfaces;
 using Elta.Software.Rob.Backend.CommunicationManageService.Component.Utils;
+using Elta.Software.Rob.Backend.CommunicationManageService.Component.Managers.ScriptExecution;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -64,6 +65,11 @@ namespace Elta.Software.Rob.Backend.CommunicationManageService.API.Configuration
 
             services.AddSingleton<IServiceConfitourDataUtil, ServiceConfitourDataUtil>();
             services.AddSingleton<IConfitourParameters, ConfitourParameters>();
+
+            // Register script execution services
+            services.AddSingleton<IScriptSelector, ScriptSelector>();
+            services.AddSingleton<ExecutionService>();
+            services.AddSingleton<IExecutionService>(sp => sp.GetRequiredService<ExecutionService>());
 
             return services;
         }
